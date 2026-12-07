@@ -11,7 +11,7 @@
 
 namespace mishmesh {
 
-ChatNotifyApplet::ChatNotifyApplet() : Applet("Notify settings") {}
+ChatNotifyApplet::ChatNotifyApplet() : Applet("Notifikationer") {}
 
 void ChatNotifyApplet::setTarget(const ConvoKey& key, const char* name) {
   _key = key;
@@ -57,22 +57,22 @@ bool ChatNotifyApplet::onInput(InputEvent ev) {
 }
 
 const char* ChatNotifyApplet::label(int i) const {
-  if (soundRow(i)) return "Sound";
-  if (wakeRow(i))  return "Screen wake";
+  if (soundRow(i)) return "Lyd";
+  if (wakeRow(i))  return "Væk skærm";
   if (_isChannel) {
-    if (i == 0) return "All";
-    if (i == 1) return "Mentions only";
-    return "Mute";
+    if (i == 0) return "Alle";
+    if (i == 1) return "Kun omtaler";
+    return "Lydløs";
   } else {
-    if (i == 0) return "All";
-    return "Mute";
+    if (i == 0) return "Alle";
+    return "Lydløs";
   }
 }
 
 const char* ChatNotifyApplet::value(int i) const {
   if (wakeRow(i)) {
     mishmesh::WakeOverride w = _svc ? _svc->chatWake(_key) : mishmesh::WakeOverride::Default;
-    return w == mishmesh::WakeOverride::On ? "On" : w == mishmesh::WakeOverride::Off ? "Off" : "Default";
+    return w == mishmesh::WakeOverride::On ? "Til" : w == mishmesh::WakeOverride::Off ? "Fra" : "Standard";
   }
   if (!soundRow(i)) return nullptr;
   uint8_t e = _svc ? _svc->chatSound(_key) : 0;

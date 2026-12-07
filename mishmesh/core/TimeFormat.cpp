@@ -72,8 +72,8 @@ void formatClock(char* out, uint16_t cap, const LocalTime& lt, bool fmt12h) {
   snprintf(out, cap, "%u:%02u %s", h, lt.minute, lt.hour < 12 ? "AM" : "PM");
 }
 
-const char* const MONTHS[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+const char* const MONTHS[12] = {"Jan", "Feb", "Mar", "Apr", "Maj", "Jun",
+                                "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"};
 
 void formatDate(char* out, uint16_t cap, const LocalTime& lt, DateFormat fmt) {
   switch (fmt) {
@@ -92,7 +92,7 @@ void formatDate(char* out, uint16_t cap, const LocalTime& lt, DateFormat fmt) {
 }
 
 void formatShortDate(char* out, uint16_t cap, const LocalTime& lt, DateFormat fmt) {
-  static const char* WD[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+  static const char* WD[] = {"Søn", "Man", "Tir", "Ons", "Tor", "Fre", "Lør"};
   const char* wd = lt.weekday < 7 ? WD[lt.weekday] : "";
   char d[24];
   formatDate(d, sizeof(d), lt, fmt);

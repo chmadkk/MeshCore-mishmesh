@@ -9,8 +9,8 @@ static const int ACTION_ROW_H = 12;
 static const int ACTIONS_H    = 2 * ACTION_ROW_H;   // exactly two rows
 
 static const char* const RESET_LABELS[2] = {
-  "Factory Reset (keep identity)",
-  "Factory Reset (full wipe)",
+  "Nulstil (behold identitet)",
+  "Nulstil (slet alt)",
 };
 
 // "142.3K", or "--" when zero (unknown).
@@ -24,18 +24,18 @@ int formatSystemStats(const SystemStats& s, char out[][SYSSTATS_LINE_LEN], int m
   int n = 0;
   char v[12];
 #define SS_EMIT(...) do { if (n < maxLines) snprintf(out[n++], SYSSTATS_LINE_LEN, __VA_ARGS__); } while (0)
-  fmtBytes(v, sizeof(v), s.heapFreeBytes);    SS_EMIT("Heap free: %s", v);
+  fmtBytes(v, sizeof(v), s.heapFreeBytes);    SS_EMIT("Ledig heap: %s", v);
   fmtBytes(v, sizeof(v), s.heapMinFreeBytes); SS_EMIT("Heap min: %s", v);
-  if (s.heapTotalBytes) { fmtBytes(v, sizeof(v), s.heapTotalBytes); SS_EMIT("Heap total: %s", v); }
+  if (s.heapTotalBytes) { fmtBytes(v, sizeof(v), s.heapTotalBytes); SS_EMIT("Samlet heap: %s", v); }
   SS_EMIT("Contacts: %u/%u", (unsigned)s.contactsUsed, (unsigned)s.contactsMax);
   if (s.storageTotalKb)
     SS_EMIT("Storage: %u/%uK", (unsigned)s.storageUsedKb, (unsigned)s.storageTotalKb);
   else
-    SS_EMIT("Storage: --");
+    SS_EMIT("Lager: --");
   if (s.batteryMv == 0)
-    SS_EMIT("Battery: --");
+    SS_EMIT("Batteri: --");
   else
-    SS_EMIT("Battery: %u.%02uV", (unsigned)(s.batteryMv / 1000),
+    SS_EMIT("Batteri: %u.%02uV", (unsigned)(s.batteryMv / 1000),
             (unsigned)((s.batteryMv % 1000) / 10));
   if (s.mcuTempC10 != INT16_MIN) {
     int t = s.mcuTempC10;
@@ -44,7 +44,7 @@ int formatSystemStats(const SystemStats& s, char out[][SYSSTATS_LINE_LEN], int m
     SS_EMIT("MCU temp: %s%d.%dC", sign, t / 10, t % 10);
   }
   uint32_t mins = s.uptimeSecs / 60;
-  SS_EMIT("Uptime: %uh %02um", (unsigned)(mins / 60), (unsigned)(mins % 60));
+  SS_EMIT("Drift: %ut %02um", (unsigned)(mins / 60), (unsigned)(mins % 60));
   if (s.meshcoreVersion) SS_EMIT("meshcore: %s", s.meshcoreVersion);
   if (s.mishmeshVersion) SS_EMIT("mishmesh: %s", s.mishmeshVersion);
 #undef SS_EMIT
@@ -57,7 +57,7 @@ void SystemInfoPanel::rebuild(uint32_t now, bool keepScroll) {
   _stats.clear(keepScroll);
   SystemStats s;
   if (!(_app && _app->systemStats(s))) {
-    _stats.addLine("Stats unavailable");
+    _stats.addLine("Ingen statistik");
     return;
   }
   // Self identity up top: the full 32-byte public key so it can be read off / shared
@@ -68,7 +68,7 @@ void SystemInfoPanel::rebuild(uint32_t now, bool keepScroll) {
   key[0] = 0;
   _app->selfPublicKeyHex(key, sizeof(key), 32);
   if (key[0]) {
-    _stats.addLine("Public key:");
+    _stats.addLine("Offentlig nøgle:");
     for (int i = 0; key[i]; i += 16) _stats.addf("%.16s", key + i);
   }
   char lines[SYSSTATS_MAX_LINES][SYSSTATS_LINE_LEN];
@@ -112,8 +112,8 @@ void SystemInfoPanel::openConfirm(int row) {
   // Kept short: the confirm box holds ~2 body lines, so long copy overflows behind
   // the buttons. The menu row already names which reset this is.
   _confirm.configure(row == 0
-    ? "Erase data, keep identity. Can't undo."
-    : "Erase all incl. identity. Can't undo.",
+    ? "Slet data, behold identitet. Kan ikke fortrydes."
+    : "Slet alt inkl. identitet. Kan ikke fortrydes.",
     /*defaultSel=*/0);   // open on Cancel: irreversible wipe, don't confirm on a stray Select
   _confirming = true;
 }

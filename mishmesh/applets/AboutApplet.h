@@ -11,7 +11,7 @@ namespace mishmesh {
 // App-menu singleton.
 class AboutApplet : public Applet {
 public:
-  AboutApplet() : Applet("About") {}
+  AboutApplet() : Applet("Om") {}
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;
   bool onInput(InputEvent ev) override;

@@ -112,7 +112,7 @@ private:
   char _emojiCells[12][5];                   // UTF-8 of the current page's cells ("" = empty)
   bool _numericOnly = false;   // configureNumeric(): digits + . - only, no mode switch
   bool _hexOnly = false;       // configureHex(): 0-9 A-F on the 4x5 grid
-  uint8_t _langIdx = 0;        // index into the KbdLayout table (0 = EN)
+  uint8_t _langIdx = 0;        // index into the KbdLayout table (0 = DA)
   bool _langLoaded = false;    // one-shot: language read from storage once
   bool _langFocused = false;   // top-right language button has focus
 

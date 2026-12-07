@@ -9,7 +9,7 @@ namespace mishmesh {
 // Kept to two lines: it scrolls with the list as a header, so on a short (160x80)
 // screen the options must still be visible below it at the top of the scroll.
 static const char* INFO =
-  "Off-grid repeater. Leaves your normal mesh while on.";
+  "Separat repeater. Du forlader dit normale mesh, mens den er aktiv.";
 
 RepeaterApplet::RepeaterApplet() : Applet("Repeater") {}
 
@@ -18,7 +18,7 @@ int RepeaterApplet::count() const {
 }
 
 const char* RepeaterApplet::label(int i) const {
-  if (i == 0) return "Off";
+  if (i == 0) return "Fra";
   snprintf(_lbl, sizeof(_lbl), "%.3f MHz", _app ? _app->repeatFreqMhz(i - 1) : 0.0f);
   return _lbl;
 }

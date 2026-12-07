@@ -49,11 +49,11 @@ int ClockAlertApplet::onRender(Canvas& c) {
   const char* title;
   Icon icon;
   switch (_kind) {
-    case ClockEvent::PomodoroBreak:   title = "Break time";    icon = Icon::Coffee; break;
-    case ClockEvent::PomodoroFocus:   title = "Back to focus"; icon = Icon::Tomato; break;
-    case ClockEvent::PomodoroSetDone: title = "Set complete!"; icon = Icon::Tomato; break;
+    case ClockEvent::PomodoroBreak:   title = "Pausetid";    icon = Icon::Coffee; break;
+    case ClockEvent::PomodoroFocus:   title = "Tilbage til fokus"; icon = Icon::Tomato; break;
+    case ClockEvent::PomodoroSetDone: title = "Sæt færdigt!"; icon = Icon::Tomato; break;
     case ClockEvent::AlarmDue:        title = "Alarm";         icon = Icon::Bell;   break;
-    default:                          title = "Timer done";    icon = Icon::Clock;  break;
+    default:                          title = "Tiden er gået";    icon = Icon::Clock;  break;
   }
   c.drawGlyph(iconFont(), w / 2 - 6, 4, (uint16_t)icon, DisplayDriver::LIGHT);
   c.drawText(fontSubtitle(), w / 2, 19, title, DisplayDriver::LIGHT, TextAlign::Center);
@@ -66,13 +66,13 @@ int ClockAlertApplet::onRender(Canvas& c) {
     for (int i = 0; i < n; i++)
       c.drawArc(cx, cy, r, 3, i * seg + gap / 2, (i + 1) * seg - gap / 2,
                 DisplayDriver::LIGHT);
-    c.drawText(fontCaption(), w / 2, h - 7, "Press any key to dismiss",
+    c.drawText(fontCaption(), w / 2, h - 7, "Tryk på en tast for at lukke",
                DisplayDriver::LIGHT, TextAlign::Center);
     return 250;
   }
   if (pomo) {
     // Break / resume: no numeric readout, just the wording + dismiss hint.
-    c.drawText(fontCaption(), w / 2, h - 7, "Press any key to dismiss",
+    c.drawText(fontCaption(), w / 2, h - 7, "Tryk på en tast for at lukke",
                DisplayDriver::LIGHT, TextAlign::Center);
     return 250;
   }
@@ -93,7 +93,7 @@ int ClockAlertApplet::onRender(Canvas& c) {
   // fontNum has digits/':' only; a 12h "7:30 PM" needs a face with letters.
   c.drawText((alarm && fmt12) ? fontSubtitle() : fontNum(), w / 2, 33, buf,
              DisplayDriver::LIGHT, TextAlign::Center);
-  c.drawText(fontCaption(), w / 2, h - 7, "Press any key to dismiss",
+  c.drawText(fontCaption(), w / 2, h - 7, "Tryk på en tast for at lukke",
              DisplayDriver::LIGHT, TextAlign::Center);
   return 250;
 }

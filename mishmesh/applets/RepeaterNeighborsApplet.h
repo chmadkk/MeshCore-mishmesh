@@ -11,7 +11,7 @@ namespace mishmesh {
 // multi-line reply (hex:secs:snr, or -none-) in a wrapped ScrollText. Launch-only. Host-safe.
 class RepeaterNeighborsApplet : public Applet {
 public:
-  RepeaterNeighborsApplet() : Applet("Neighbors") {}
+  RepeaterNeighborsApplet() : Applet("Naboer") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

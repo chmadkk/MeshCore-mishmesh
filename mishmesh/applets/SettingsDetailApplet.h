@@ -10,7 +10,7 @@ namespace mishmesh {
 // title/battery header and hands the body to the panel; Back bubbles to pop.
 class SettingsDetailApplet : public Applet {
 public:
-  SettingsDetailApplet() : Applet("Settings") {}
+  SettingsDetailApplet() : Applet("Indstillinger") {}
   void setPanel(SettingsPanel* p) { _panel = p; }   // call before push()
 
   void onStart(AppletContext& ctx) override;

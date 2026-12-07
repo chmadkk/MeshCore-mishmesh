@@ -6,15 +6,15 @@
 namespace mishmesh {
 
 static void maxHopsLabel(int raw, char* out, uint16_t cap) {
-  if (raw <= 0)       snprintf(out, cap, "No limit");
-  else if (raw == 1)  snprintf(out, cap, "Direct");
+  if (raw <= 0)       snprintf(out, cap, "Ubegrænset");
+  else if (raw == 1)  snprintf(out, cap, "Direkte");
   else if (raw == 2)  snprintf(out, cap, "1 hop");
   else                snprintf(out, cap, "%d hops", raw - 1);
 }
 
 static const char* SETTINGS_LABELS[ContactsSettingsModel::ROW_COUNT] = {
-  "Auto-add all", "Auto-add Users", "Auto-add Repeaters", "Auto-add Rooms", "Auto-add Sensors",
-  "Overwrite oldest", "Notify when full", "Max hops", "Remove non-users", "Remove non-favourites", "Remove all contacts",
+  "Tilføj alle aut.", "Tilføj brugere aut.", "Tilføj repeatere aut.", "Tilføj rum aut.", "Tilføj sensorer aut.",
+  "Overskriv ældste", "Advar ved fuld liste", "Maks. hop", "Behold kun brugere", "Behold kun favoritter", "Fjern alle kontakter",
 };
 
 bool ContactsSettingsModel::addAll() const {
@@ -113,7 +113,7 @@ bool ContactsSettingsPanel::onInput(InputEvent ev) {
           else if (_pendingAction == ContactsSettingsModel::RemoveNonFavourites)  removed = _svc->removeNonFavourites();
           else if (_pendingAction == ContactsSettingsModel::RemoveAll)            removed = _svc->removeAll();
           if (removed >= 0 && _host) {
-            char buf[20]; snprintf(buf, sizeof(buf), "Removed %d", removed);
+            char buf[20]; snprintf(buf, sizeof(buf), "Fjernet: %d", removed);
             _host->postToast(buf);
           }
         }
@@ -142,13 +142,13 @@ bool ContactsSettingsPanel::onInput(InputEvent ev) {
       }
       _svc->setAutoAdd(cfg);
     } else if (r == ContactsSettingsModel::MaxHops && _svc) {
-      _hops.configure("Max hops", _svc->getAutoAdd().maxHops, 0, 64, maxHopsLabel);
+      _hops.configure("Maks. hop", _svc->getAutoAdd().maxHops, 0, 64, maxHopsLabel);
       _editingHops = true;
     } else {
       _pendingAction = r;
-      const char* msg = "Remove non-user contacts?";
-      if (r == ContactsSettingsModel::RemoveAll) msg = "Remove ALL contacts?";
-      else if (r == ContactsSettingsModel::RemoveNonFavourites) msg = "Remove all non-favourites?";
+      const char* msg = "Fjern alle undtagen brugere?";
+      if (r == ContactsSettingsModel::RemoveAll) msg = "Fjern ALLE kontakter?";
+      else if (r == ContactsSettingsModel::RemoveNonFavourites) msg = "Fjern alle undtagen favoritter?";
       _confirm.configure(msg);
       _confirming = true;
     }

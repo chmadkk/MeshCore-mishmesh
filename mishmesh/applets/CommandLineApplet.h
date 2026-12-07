@@ -15,7 +15,7 @@ namespace mishmesh {
 // Host-safe (no Arduino deps).
 class CommandLineApplet : public Applet {
 public:
-  CommandLineApplet() : Applet("Command line") {}
+  CommandLineApplet() : Applet("Kommandolinje") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

@@ -22,7 +22,7 @@ static bool s_fetched[RepeaterSettingsPanel::MAX_FIELDS];
 const char* RepeaterSettingsPanel::displayValueForTest(int i) const {
   if (i < 0 || i >= _n) return "";
   if (_defs[i].kind == SettingFieldDef::Toggle)
-    return strcmp(_engine.value(i), "on") == 0 ? "On" : "Off";
+    return strcmp(_engine.value(i), "on") == 0 ? "Til" : "Fra";
   const char* v = _engine.value(i);
   if (_defs[i].longValue) {
     strncpy(_truncBuf, v, 6); _truncBuf[6] = 0; strcat(_truncBuf, "...");
@@ -45,7 +45,7 @@ void RepeaterSettingsPanel::setTarget(const uint8_t* pubKey, const char* name) {
 void RepeaterSettingsPanel::setModel(const SettingFieldDef* defs, int n, const char* title) {
   _defs = defs;
   _n = n < MAX_FIELDS ? n : MAX_FIELDS;
-  _title = title ? title : "Settings";
+  _title = title ? title : "Indstillinger";
 }
 
 void RepeaterSettingsPanel::onStart(AppletContext& ctx) {
@@ -140,7 +140,7 @@ int RepeaterSettingsPanel::onRender(Canvas& c) {
 
   // Loading screen: while fetching, show a centered "Loading..." and skip the form.
   if (ep == RemoteSettingsEngine::Phase::Fetching) {
-    c.drawTextCentered(body, 0, top, w, bottom - top, "Loading...", DisplayDriver::LIGHT);
+    c.drawTextCentered(body, 0, top, w, bottom - top, "Indlæser...", DisplayDriver::LIGHT);
     return 150;
   }
 
@@ -171,9 +171,9 @@ int RepeaterSettingsPanel::onRender(Canvas& c) {
     snprintf(sbuf, sizeof(sbuf), "Saving %d/%d...", _engine.activeIndex() + 1, _n); status = sbuf;
   } else if (ep == RemoteSettingsEngine::Phase::Error) {
     int ei = _engine.errorIndex();
-    snprintf(sbuf, sizeof(sbuf), "Save failed: %s", (ei >= 0 && ei < _n) ? _defs[ei].label : "?"); status = sbuf;
+    snprintf(sbuf, sizeof(sbuf), "Gemmefejl: %s", (ei >= 0 && ei < _n) ? _defs[ei].label : "?"); status = sbuf;
   } else if (hasEditable() && _engine.anyDirty()) {
-    status = "Select Save to apply";
+    status = "Vælg Gem for at anvende";
   }
   c.drawText(cap, 2, bottom, status, DisplayDriver::LIGHT, TextAlign::Left);
 
@@ -240,7 +240,7 @@ bool RepeaterSettingsPanel::onInput(InputEvent ev) {
   }
 
   if (ev == InputEvent::Back && _engine.anyDirty()) {
-    _confirm.configure("Discard changes?");
+    _confirm.configure("Kassér ændringer?");
     _phase = Phase::Confirm;
     return true;   // swallow Back; the confirm decides
   }

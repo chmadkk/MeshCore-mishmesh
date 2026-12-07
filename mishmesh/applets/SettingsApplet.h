@@ -13,7 +13,7 @@ namespace mishmesh {
 // usable. Add a section by appending one row to ENTRIES.
 class SettingsApplet : public Applet {
 public:
-  SettingsApplet() : Applet("Settings") {}
+  SettingsApplet() : Applet("Indstillinger") {}
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;
   bool onInput(InputEvent ev) override;

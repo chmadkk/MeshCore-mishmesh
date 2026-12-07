@@ -19,7 +19,7 @@ inline uint32_t wakeHomeMillis(int idx) {
 
 inline const char* wakeHomeLabel(int idx) {
   static const char* const L[WAKE_HOME_COUNT] =
-      { "Always", "1m", "2m", "5m", "Never" };
+      { "Altid", "1m", "2m", "5m", "Aldrig" };
   return (idx >= 0 && idx < WAKE_HOME_COUNT) ? L[idx] : "2m";
 }
 

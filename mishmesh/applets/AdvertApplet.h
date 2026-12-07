@@ -33,7 +33,7 @@ public:
     const char* value(int index) const override;   // right-aligned "heard N ago"
   };
 
-  AdvertApplet() : Applet("Advert") {}
+  AdvertApplet() : Applet("Annoncering") {}
 
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

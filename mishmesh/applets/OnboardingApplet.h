@@ -23,7 +23,7 @@ typedef void (*OnboardDoneFn)(void* ctx);
 // Input: NavUp/NavDown move focus, Select activates, Back = previous step. No left/right.
 class OnboardingApplet : public Applet, public ListModel {
 public:
-  OnboardingApplet() : Applet("Setup") {}
+  OnboardingApplet() : Applet("Opsætning") {}
   void configure(OnboardDoneFn done, void* ctx) { _done = done; _doneCtx = ctx; }
 
   void onStart(AppletContext& ctx) override;

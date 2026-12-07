@@ -55,11 +55,11 @@ MessagesApplet::NewAction MessagesApplet::NewModel::actionAt(int i) const {
 
 const char* MessagesApplet::NewModel::label(int i) const {
   switch (actionAt(i)) {
-    case NewAction::Message:       return "New message";
-    case NewAction::CreatePrivate: return "Create private channel";
-    case NewAction::JoinPrivate:   return "Join private channel";
-    case NewAction::JoinPublic:    return "Join public channel";
-    default:                       return "Join hashtag channel";
+    case NewAction::Message:       return "Ny besked";
+    case NewAction::CreatePrivate: return "Opret privat kanal";
+    case NewAction::JoinPrivate:   return "Deltag i privat kanal";
+    case NewAction::JoinPublic:    return "Åbn offentlig kanal";
+    default:                       return "Deltag i #-kanal";
   }
 }
 
@@ -83,9 +83,9 @@ void MessagesApplet::onStart(AppletContext& ctx) {
   _new.svc = _svc;
   messagesSettings().begin(ctx);
   _tabs.clear();
-  _tabs.addTab("Chats", (uint16_t)Icon::Message);
-  _tabs.addTab("New", (uint16_t)Icon::Plus);
-  _tabs.addTab("Settings", (uint16_t)Icon::Settings);
+  _tabs.addTab("Samtaler", (uint16_t)Icon::Message);
+  _tabs.addTab("Ny", (uint16_t)Icon::Plus);
+  _tabs.addTab("Indstillinger", (uint16_t)Icon::Settings);
   _tab = 0;
   syncList();
 }
@@ -113,7 +113,7 @@ void MessagesApplet::syncList() {
                            : nullptr;          // tab 2 = Settings: rendered by messagesSettings()
   _list.setModel(m);
   _list.setRowHeight(14);
-  _list.setEmptyText(_tab == 0 ? "No messages yet" : "");
+  _list.setEmptyText(_tab == 0 ? "Ingen beskeder endnu" : "");
 }
 
 int MessagesApplet::visibleRowCountForTest() const {
@@ -221,7 +221,7 @@ bool MessagesApplet::onInput(InputEvent ev) {
         case NewAction::CreatePrivate: openCreatePrivate(); break;
         case NewAction::JoinPrivate:   openJoinPrivate();   break;
         case NewAction::JoinPublic:
-          applyResult(_svc ? _svc->joinPublicChannel() : ChanResult::Error, "Joined Public");
+          applyResult(_svc ? _svc->joinPublicChannel() : ChanResult::Error, "Tilmeldt Public");
           break;
         case NewAction::JoinHashtag:   openJoinHashtag();   break;
       }
@@ -253,14 +253,14 @@ bool MessagesApplet::isHexKey(const char* s) {
 }
 
 bool MessagesApplet::applyResult(ChanResult res, const char* okToast) {
-  const char* t = "Failed"; bool pop = false;
+  const char* t = "Fejl"; bool pop = false;
   switch (res) {
     case ChanResult::Ok:        t = okToast; pop = true;
                                 _tabs.setSelected(0); _tab = 0; syncList(); break;
-    case ChanResult::Full:      t = "Channels full"; break;
-    case ChanResult::Invalid:   t = "Invalid key"; break;
-    case ChanResult::Duplicate: t = "Already joined"; pop = true; break;
-    case ChanResult::Error:     default: t = "Failed"; break;
+    case ChanResult::Full:      t = "Kanalliste fuld"; break;
+    case ChanResult::Invalid:   t = "Ugyldig nøgle"; break;
+    case ChanResult::Duplicate: t = "Allerede tilmeldt"; pop = true; break;
+    case ChanResult::Error:     default: t = "Fejl"; break;
   }
   if (_host) _host->postToast(t);
   return pop;
@@ -268,7 +268,7 @@ bool MessagesApplet::applyResult(ChanResult res, const char* okToast) {
 
 void MessagesApplet::openCreatePrivate() {
   _chName[0] = 0;
-  keypadApplet().configure(_chName, sizeof(_chName) - 1, "Create private",
+  keypadApplet().configure(_chName, sizeof(_chName) - 1, "Opret privat",
                            &MessagesApplet::onCreatePrivateDone, this);
   if (_host) _host->push(&keypadApplet());
 }
@@ -282,7 +282,7 @@ void MessagesApplet::openJoinPrivate() {
 
 void MessagesApplet::openJoinHashtag() {
   _chName[0] = 0;
-  keypadApplet().configure(_chName, sizeof(_chName) - 1, "Join hashtag",
+  keypadApplet().configure(_chName, sizeof(_chName) - 1, "Deltag via #",
                            &MessagesApplet::onJoinHashtagDone, this);
   if (_host) _host->push(&keypadApplet());
 }
@@ -311,24 +311,24 @@ void MessagesApplet::onRegionDone(void* ctx, const char* text) {
 
 void MessagesApplet::onCreatePrivateDone(void* ctx, const char* text) {
   MessagesApplet* a = (MessagesApplet*)ctx;
-  if (!text || !text[0]) { if (a->_host) a->_host->postToast("Name required"); return; }
+  if (!text || !text[0]) { if (a->_host) a->_host->postToast("Navn kræves"); return; }
   ChanResult r = a->_svc ? a->_svc->createPrivateChannel(text) : ChanResult::Error;
-  char ok[40]; snprintf(ok, sizeof(ok), "Created %s", text);
+  char ok[40]; snprintf(ok, sizeof(ok), "Oprettet: %s", text);
   a->applyResult(r, ok);   // toast + (on Ok) switch to Chats; keypad already pops itself
 }
 
 bool MessagesApplet::submitJoinPrivate(void* ctx) {
   MessagesApplet* a = (MessagesApplet*)ctx;
   ChanResult r = a->_svc ? a->_svc->joinPrivateChannel(a->_chName, a->_chKey) : ChanResult::Error;
-  char ok[40]; snprintf(ok, sizeof(ok), "Joined %s", a->_chName);
+  char ok[40]; snprintf(ok, sizeof(ok), "Tilmeldt %s", a->_chName);
   return a->applyResult(r, ok);
 }
 
 void MessagesApplet::onJoinHashtagDone(void* ctx, const char* text) {
   MessagesApplet* a = (MessagesApplet*)ctx;
-  if (!text || !text[0]) { if (a->_host) a->_host->postToast("Hashtag required"); return; }
+  if (!text || !text[0]) { if (a->_host) a->_host->postToast("Hashtag kræves"); return; }
   ChanResult r = a->_svc ? a->_svc->joinHashtagChannel(text) : ChanResult::Error;
-  a->applyResult(r, "Joined channel");
+  a->applyResult(r, "Kanal tilføjet");
 }
 
 void MessagesApplet::setChannelNameForTest(const char* s) {
@@ -343,7 +343,7 @@ MessagesApplet& messagesApplet() {
   return a;
 }
 
-MISHMESH_REGISTER_APPLET_ICON(&messagesApplet(), Placement::AppMenu, "Messages", 0,
+MISHMESH_REGISTER_APPLET_ICON(&messagesApplet(), Placement::AppMenu, "Beskeder", 0,
                               (uint16_t)Icon::Message);
 
 }  // namespace mishmesh

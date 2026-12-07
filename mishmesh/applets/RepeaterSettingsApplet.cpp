@@ -20,27 +20,27 @@ using SF = SettingFieldDef;
 
 // P2a field tables
 static const SF PUBLIC_INFO[] = {
-  {"Name",       "get name",       "set name", SF::Text, 0, 0},
-  {"Public key", "get public.key", nullptr,    SF::ReadOnly, 0, 0, nullptr, true},
-  {"Role",       "get role",       nullptr,    SF::ReadOnly, 0, 0},
+  {"Navn",       "get name",       "set name", SF::Text, 0, 0},
+  {"Offentlig nøgle", "get public.key", nullptr,    SF::ReadOnly, 0, 0, nullptr, true},
+  {"Rolle",       "get role",       nullptr,    SF::ReadOnly, 0, 0},
 };
 static const SF OWNER[] = {
-  {"Owner info", "get owner.info", "set owner.info", SF::Text, 0, 0},
+  {"Ejerinfo", "get owner.info", "set owner.info", SF::Text, 0, 0},
 };
 static const SF POSITION[] = {
-  {"Latitude",  "get lat", "set lat", SF::Float, 0, 0},
-  {"Longitude", "get lon", "set lon", SF::Float, 0, 0},
+  {"Breddegrad",  "get lat", "set lat", SF::Float, 0, 0},
+  {"Længdegrad", "get lon", "set lon", SF::Float, 0, 0},
 };
 static const SF ADVERT[] = {
-  {"Zero-hop min", "get advert.interval",       "set advert.interval",       SF::Number, 60, 240},
-  {"Flood hr",     "get flood.advert.interval", "set flood.advert.interval", SF::Number, 3, 168},
+  {"Nulhop min.", "get advert.interval",       "set advert.interval",       SF::Number, 60, 240},
+  {"Flood timer",     "get flood.advert.interval", "set flood.advert.interval", SF::Number, 3, 168},
 };
 static const SF REPEAT[] = {
-  {"Repeat mode", "get repeat", "set repeat", SF::Toggle, 0, 0},
+  {"Gentagelse", "get repeat", "set repeat", SF::Toggle, 0, 0},
 };
 static const SF PASSWORDS[] = {
-  {"Admin pass", nullptr, "password",           SF::Text, 0, 0, "password now:"},
-  {"Guest pass", nullptr, "set guest.password", SF::Text, 0, 0},
+  {"Adminkode", nullptr, "password",           SF::Text, 0, 0, "password now:"},
+  {"Gæstekode", nullptr, "set guest.password", SF::Text, 0, 0},
 };
 static const SF VERSION[] = {
   {"Version", "ver", nullptr, SF::ReadOnly, 0, 0},
@@ -50,20 +50,20 @@ static const SF VERSION[] = {
 struct Entry { const char* label; const SF* defs; int n; const char* title; uint8_t kind; };
 enum { K_PANEL = 0, K_ACTIONS = 1, K_SOON = 2, K_RADIO = 3, K_TELEM = 4, K_NEIGH = 5, K_REGIONS = 6, K_ACL = 7, K_IDENTITY = 8 };
 static const Entry CATALOG[] = {
-  {"Public info",   PUBLIC_INFO, 3, "Public info", K_PANEL},
+  {"Offentlig info",   PUBLIC_INFO, 3, "Offentlig info", K_PANEL},
   {"Radio",         nullptr,     0, nullptr,        K_RADIO},
-  {"Owner info",    OWNER,       1, "Owner",       K_PANEL},
+  {"Ejerinfo",    OWNER,       1, "Ejer",       K_PANEL},
   {"Position",      POSITION,    2, "Position",    K_PANEL},
-  {"Advert",        ADVERT,      2, "Advert",      K_PANEL},
-  {"Repeat mode",   REPEAT,      1, "Repeat",      K_PANEL},
-  {"Passwords",     PASSWORDS,   2, "Passwords",   K_PANEL},
-  {"Access control",nullptr,     0, nullptr,        K_ACL},
-  {"Change identity",nullptr,    0, nullptr,        K_IDENTITY},
-  {"Regions",       nullptr,     0, nullptr,        K_REGIONS},
-  {"Telemetry",     nullptr,     0, nullptr,        K_TELEM},
-  {"Neighbors",     nullptr,     0, nullptr,        K_NEIGH},
+  {"Annoncering",        ADVERT,      2, "Annoncering",      K_PANEL},
+  {"Gentagelse",   REPEAT,      1, "Gentag",      K_PANEL},
+  {"Adgangskoder",     PASSWORDS,   2, "Adgangskoder",   K_PANEL},
+  {"Adgangskontrol",nullptr,     0, nullptr,        K_ACL},
+  {"Skift identitet",nullptr,    0, nullptr,        K_IDENTITY},
+  {"Regioner",       nullptr,     0, nullptr,        K_REGIONS},
+  {"Telemetri",     nullptr,     0, nullptr,        K_TELEM},
+  {"Naboer",     nullptr,     0, nullptr,        K_NEIGH},
   {"Version",       VERSION,     1, "Version",     K_PANEL},
-  {"Actions",       nullptr,     0, nullptr,        K_ACTIONS},
+  {"Handlinger",       nullptr,     0, nullptr,        K_ACTIONS},
 };
 static const int CATALOG_N = (int)(sizeof(CATALOG) / sizeof(CATALOG[0]));
 
@@ -131,7 +131,7 @@ bool RepeaterSettingsApplet::onInput(InputEvent ev) {
       repeaterIdentityApplet().setTarget(_pub, _name);
       if (_host) _host->push(&repeaterIdentityApplet());
     } else {
-      if (_host) _host->postToast("Coming soon");
+      if (_host) _host->postToast("Kommer snart");
     }
     return true;
   }

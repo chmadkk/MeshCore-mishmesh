@@ -118,17 +118,17 @@ static int drawClock(Canvas& c, const AppletContext& ctx) {
 }
 
 static const SleepScreen SCREENS[SLEEP_SCREEN_COUNT] = {
-  { "Screen off", SleepOrient::None,      drawOff },
+  { "Sluk skærm", SleepOrient::None,      drawOff },
   // The MeshCore wordmark is 128px wide and a portrait canvas is 122, so this one
   // gets the panel turned for it rather than being cropped or fractionally scaled.
   { "Logo",       SleepOrient::Landscape, drawLogo },
-  { "Clock",      SleepOrient::Either,    drawClock },
+  { "Ur",      SleepOrient::Either,    drawClock },
 };
 
 // Auto first, then the Orientation setting's own labels - a sleep face that is
 // deliberately upside down relative to the UI is the whole point of a dock.
 static const char* const ORIENT_LABELS[SLEEP_ORIENT_COUNT] = {
-  "Auto", "Landscape", "Portrait", "Landscape flipped", "Portrait flipped"
+  "Auto", "Liggende", "Stående", "Liggende vendt", "Stående vendt"
 };
 
 static const char* const LABELS[SLEEP_SCREEN_COUNT] = {

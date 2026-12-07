@@ -15,7 +15,7 @@ public:
   static const int MAX_REGIONS = 16;
   static const int NAME_CAP = 32;
 
-  RepeaterRegionsApplet() : Applet("Regions") {}
+  RepeaterRegionsApplet() : Applet("Regioner") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void onStart(AppletContext& ctx) override;
   void onForeground() override;

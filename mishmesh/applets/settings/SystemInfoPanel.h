@@ -24,7 +24,7 @@ int formatSystemStats(const SystemStats& s, char out[][SYSSTATS_LINE_LEN], int m
 // AppServices::factoryReset (which reboots) and never returns. Back bubbles to pop.
 class SystemInfoPanel : public SettingsPanel {
 public:
-  const char* title() const override { return "System Info"; }
+  const char* title() const override { return "Systeminfo"; }
   void begin(AppletContext& ctx) override;
   void onShow() override { _built = false; _focus = Focus::Stats; }   // reset on (re)entry
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;

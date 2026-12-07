@@ -26,10 +26,10 @@ static void dateFmtStepLabel(int v, char* out, uint16_t cap) {
 }
 
 const char* TimeSettingsPanel::Model::label(int i) const {
-  static const char* LABELS[] = { "Time zone", "Time format", "Date format",
-                                  "Alarm sound", "Alarm volume",
-                                  "Timer sound", "Timer volume",
-                                  "Set automatically", "Set date & time" };
+  static const char* LABELS[] = { "Tidszone", "Tidsformat", "Datoformat",
+                                  "Alarmlyd", "Alarmstyrke",
+                                  "Timerlyd", "Timerstyrke",
+                                  "Indstil automatisk", "Indstil dato og tid" };
   return (i >= 0 && i < 9) ? LABELS[i] : "";
 }
 
@@ -116,12 +116,12 @@ bool TimeSettingsPanel::onInput(InputEvent ev) {
       } else {   // clock unset: use a day>12 sample so D/M vs M/D is unambiguous
         LocalTime s{}; s.year = 2026; s.month = 12; s.day = 31; s_dfSample = s;
       }
-      _stepper.configure("Date format", _app->dateFormat(), 0,
+      _stepper.configure("Datoformat", _app->dateFormat(), 0,
                          (int)DateFormat::COUNT - 1, dateFmtStepLabel);
       _editingDateFmt = true;
     } else if (i == Model::AlarmSound || i == Model::TimerSound) {
       bool alarm = i == Model::AlarmSound;
-      soundPickerApplet().setClock(alarm, alarm ? "Alarm sound" : "Timer sound");
+      soundPickerApplet().setClock(alarm, alarm ? "Alarmlyd" : "Timerlyd");
       if (_host) _host->push(&soundPickerApplet());
     } else if (i == Model::AlarmVolume || i == Model::TimerVolume) {
       // Cycle System -> Low -> Mid -> High in place, previewing the ring.

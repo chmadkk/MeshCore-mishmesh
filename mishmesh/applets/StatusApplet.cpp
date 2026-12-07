@@ -21,21 +21,21 @@ int formatRepeaterStatus(const RepeaterStatusView& s, uint32_t loginClockEpoch,
   int n = 0;
   char a[12], b[12];
 #define RS_EMIT(...) do { if (n < maxLines) snprintf(out[n++], STATUS_LINE_LEN, __VA_ARGS__); } while (0)
-  if (!s.valid) { RS_EMIT("No data"); return n; }
-  RS_EMIT("Uptime: %uh %02um", (unsigned)(s.upTimeSecs / 3600u), (unsigned)((s.upTimeSecs / 60u) % 60u));
-  RS_EMIT("Battery: %u.%02uV", (unsigned)(s.battMilliVolts / 1000u), (unsigned)((s.battMilliVolts % 1000u) / 10u));
+  if (!s.valid) { RS_EMIT("Ingen data"); return n; }
+  RS_EMIT("Drift: %ut %02um", (unsigned)(s.upTimeSecs / 3600u), (unsigned)((s.upTimeSecs / 60u) % 60u));
+  RS_EMIT("Batteri: %u.%02uV", (unsigned)(s.battMilliVolts / 1000u), (unsigned)((s.battMilliVolts % 1000u) / 10u));
   fmtDurS(a, sizeof(a), s.airTxSecs); fmtDurS(b, sizeof(b), s.airRxSecs);
-  RS_EMIT("Air TX %s RX %s", a, b);
+  RS_EMIT("Luft TX %s RX %s", a, b);
   RS_EMIT("RSSI %d  SNR %.1f dB", (int)s.lastRssi, (double)s.lastSnrX4 / 4.0);
-  RS_EMIT("Noise %d dBm", (int)s.noiseFloor);
-  RS_EMIT("Queue: %u", (unsigned)s.txQueueLen);
-  RS_EMIT("Sent %u f%u d%u", (unsigned)s.packetsSent, (unsigned)s.sentFlood, (unsigned)s.sentDirect);
-  RS_EMIT("Recv %u f%u d%u", (unsigned)s.packetsRecv, (unsigned)s.recvFlood, (unsigned)s.recvDirect);
+  RS_EMIT("Støj %d dBm", (int)s.noiseFloor);
+  RS_EMIT("Kø: %u", (unsigned)s.txQueueLen);
+  RS_EMIT("Sendt %u f%u d%u", (unsigned)s.packetsSent, (unsigned)s.sentFlood, (unsigned)s.sentDirect);
+  RS_EMIT("Modt. %u f%u d%u", (unsigned)s.packetsRecv, (unsigned)s.recvFlood, (unsigned)s.recvDirect);
   RS_EMIT("Dups f%u d%u", (unsigned)s.floodDups, (unsigned)s.directDups);
   RS_EMIT("RxErr: %u", (unsigned)s.recvErrors);
   RS_EMIT("Debug: %u", (unsigned)s.errEvents);
-  if (loginClockEpoch == 0) RS_EMIT("Clock: --");
-  else RS_EMIT("Clock: %02u:%02u", (unsigned)((loginClockEpoch / 3600u) % 24u),
+  if (loginClockEpoch == 0) RS_EMIT("Ur: --");
+  else RS_EMIT("Ur: %02u:%02u", (unsigned)((loginClockEpoch / 3600u) % 24u),
                (unsigned)((loginClockEpoch / 60u) % 60u));
 #undef RS_EMIT
   return n;
@@ -51,7 +51,7 @@ void StatusApplet::onStart(AppletContext& ctx) {
   _host = ctx.host;
   _svc = ctx.contacts;
   _req.timeoutMs = 20000;   // LoRa round-trip; stays under the 30s auto-off
-  _refresh.set("Refresh", (uint16_t)Icon::Reload);
+  _refresh.set("Opdater", (uint16_t)Icon::Reload);
   _view.setHeader(&_refresh, 12);
   fetch();
 }
@@ -62,14 +62,14 @@ void StatusApplet::onShow(AppletContext& ctx) {
   _host = ctx.host;
   _svc = ctx.contacts;
   _req.timeoutMs = 20000;
-  _refresh.set("Refresh", (uint16_t)Icon::Reload);
+  _refresh.set("Opdater", (uint16_t)Icon::Reload);
   _view.setHeader(&_refresh, 12);
   if (!_autoFetchDone) { _autoFetchDone = true; fetch(); }
 }
 
 void StatusApplet::fetch() {
   _view.clear();
-  _view.addLine("Loading...");
+  _view.addLine("Indlæser...");
   _pending = false;
   if (_svc) {
     _statusStart = _svc->statusSeq();
@@ -104,7 +104,7 @@ int StatusApplet::renderBody(Canvas& c, int x, int y, int w, int h) {
     } else if (st == PendingRequest::State::TimedOut) {
       _pending = false;
       _view.clear();
-      _view.addLine("No response");
+      _view.addLine("Intet svar");
     }
   }
 

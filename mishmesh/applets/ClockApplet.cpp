@@ -48,7 +48,7 @@ const char* ClockApplet::AlarmModel::value(int i) const {
 }
 
 const char* ClockApplet::WorldModel::label(int i) const {
-  if (i >= clockService().cityCount()) return "Add city";
+  if (i >= clockService().cityCount()) return "Tilføj by";
   return worldCity(clockService().cityAt(i)).name;
 }
 
@@ -86,11 +86,11 @@ const char* ClockApplet::PickModel::value(int i) const {
 
 const char* ClockApplet::PomoSetupModel::label(int i) const {
   switch (i) {
-    case Focus: return "Focus";
-    case Short: return "Short break";
-    case Long:  return "Long break";
-    case SetN:  return "Set";
-    default:    return "Auto-advance";
+    case Focus: return "Fokus";
+    case Short: return "Kort pause";
+    case Long:  return "Lang pause";
+    case SetN:  return "Indstil";
+    default:    return "Fortsæt aut.";
   }
 }
 
@@ -115,12 +115,12 @@ void ClockApplet::onStart(AppletContext& ctx) {
   _worldModel.app = _app;
   timeSettings().begin(ctx);
   _tabs.clear();
-  _tabs.addTab("Stopwatch", (uint16_t)Icon::Clock);
-  _tabs.addTab("Timer", (uint16_t)Icon::Hourglass);
+  _tabs.addTab("Stopur", (uint16_t)Icon::Clock);
+  _tabs.addTab("Nedtælling", (uint16_t)Icon::Hourglass);
   _tabs.addTab("Pomodoro", (uint16_t)Icon::Tomato);
   _tabs.addTab("Alarm", (uint16_t)Icon::AlarmClock);
-  _tabs.addTab("World", (uint16_t)Icon::Globe);
-  _tabs.addTab("Settings", (uint16_t)Icon::Settings);
+  _tabs.addTab("Verden", (uint16_t)Icon::Globe);
+  _tabs.addTab("Indstillinger", (uint16_t)Icon::Settings);
   _tab = 0;
   _editor.open = false;
   _pickingCity = false;
@@ -206,7 +206,7 @@ int ClockApplet::renderStopwatch(Canvas& c, int y, int h) {
   char buf[16];
   fmtStopwatch(buf, sizeof(buf), ms);
   const char* hint = svc.swRunning() ? "Sel stop / up lap / hold reset"
-                    : ms ? "Sel resume / hold reset" : "Select to start";
+                    : ms ? "Sel resume / hold reset" : "Vælg for at starte";
   int capH = c.lineHeight(hintFontFor(c, hint));
   int lapH = c.lineHeight(fontCaption());   // the lap list stays in the dense tier
   int avail = h - capH - 2;               // body above the hint line
@@ -272,7 +272,7 @@ int ClockApplet::renderTimer(Canvas& c, int y, int h) {
   int ny = y + (avail - block) / 2;
   c.drawTextScaled(fontNum(), c.width() / 2, ny, buf, DisplayDriver::LIGHT, ns, TextAlign::Center);
   if (paused)
-    c.drawText(hf, c.width() / 2, ny + nh + 2, "Paused",
+    c.drawText(hf, c.width() / 2, ny + nh + 2, "På pause",
                DisplayDriver::LIGHT, TextAlign::Center);
 
   drawHint(c, y + h - hintH, hint);
@@ -286,10 +286,10 @@ int ClockApplet::renderAlarm(Canvas& c, int y, int h) {
   char buf[28] = "";
   if (clockService().alarmEnabled() && _app) {
     int32_t mins = clockService().alarmMinutesAway(_app->epochSeconds(), _app->tzOffsetMinutes());
-    if (mins < 0) snprintf(buf, sizeof(buf), "Clock not set");
-    else if (mins == 0) snprintf(buf, sizeof(buf), "Rings now");
-    else if (mins >= 60) snprintf(buf, sizeof(buf), "Rings in %ldh %02ldm", (long)(mins / 60), (long)(mins % 60));
-    else snprintf(buf, sizeof(buf), "Rings in %ldm", (long)mins);
+    if (mins < 0) snprintf(buf, sizeof(buf), "Ur ikke indstillet");
+    else if (mins == 0) snprintf(buf, sizeof(buf), "Ringer nu");
+    else if (mins >= 60) snprintf(buf, sizeof(buf), "Ringer om %ldt %02ldm", (long)(mins / 60), (long)(mins % 60));
+    else snprintf(buf, sizeof(buf), "Ringer om %ldm", (long)mins);
   }
   if (buf[0])
     c.drawText(fontCaption(), c.width() / 2, y + h - c.lineHeight(fontCaption()), buf,
@@ -361,7 +361,7 @@ int ClockApplet::renderPomodoroIdle(Canvas& c, int y, int h) {
               DisplayDriver::LIGHT);                 // faint track = the empty set
   c.drawGlyph(iconFont(), p.cx - 6, p.cy - 6, (uint16_t)Icon::Tomato, DisplayDriver::LIGHT);
 
-  c.drawText(fontCaption(), p.tx, p.labelY, "FOCUS", DisplayDriver::LIGHT, TextAlign::Center);
+  c.drawText(fontCaption(), p.tx, p.labelY, "FOKUS", DisplayDriver::LIGHT, TextAlign::Center);
   c.drawTextScaled(fontNum(), p.tx, p.numY, buf, DisplayDriver::LIGHT, p.ns, TextAlign::Center);
   drawHint(c, y + h - p.hintH, "Sel start / hold setup");
   return 1000;
@@ -402,9 +402,9 @@ int ClockApplet::renderPomodoroRunning(Canvas& c, int y, int h) {
 
   const char* word;
   switch (s.pmPhase()) {
-    case PomoPhase::ShortBreak: word = "BREAK"; break;
-    case PomoPhase::LongBreak:  word = "LONG BREAK"; break;
-    default:                    word = "FOCUS"; break;
+    case PomoPhase::ShortBreak: word = "PAUSE"; break;
+    case PomoPhase::LongBreak:  word = "LANG PAUSE"; break;
+    default:                    word = "FOKUS"; break;
   }
   c.drawText(fontCaption(), p.tx, p.labelY, word, DisplayDriver::LIGHT, TextAlign::Center);
   c.drawTextScaled(fontNum(), p.tx, p.numY, buf, DisplayDriver::LIGHT, p.ns, TextAlign::Center);
@@ -424,7 +424,7 @@ void ClockApplet::openPomodoroSetup() {
 void ClockApplet::openAlarmEditor() {
   int h24 = clockService().alarmHour();
   _editor = TimeEditor{};
-  _editor.title = "Alarm time";
+  _editor.title = "Alarmtid";
   _editor.vals[1] = clockService().alarmMinute();
   _editor.maxs[1] = 60;
   if (_app && _app->timeFormat12h()) {   // hour shown 1..12 + an AM/PM field
@@ -446,7 +446,7 @@ void ClockApplet::openAlarmEditor() {
 void ClockApplet::openTimerEditor() {
   uint32_t s = clockService().tmDurationSecs();
   _editor = TimeEditor{};
-  _editor.title = "Timer";
+  _editor.title = "Nedtælling";
   _editor.nFields = 3;
   _editor.vals[0] = (int)(s / 3600);
   _editor.vals[1] = (int)((s / 60) % 60);
@@ -501,7 +501,7 @@ void ClockApplet::drawEditor(Canvas& c) {
     }
   }
   box.drawText(fontCaption(), w / 2, box.height() - c.lineHeight(fontCaption()) - 2,
-               "Select to save", DisplayDriver::LIGHT, TextAlign::Center);
+               "Vælg for at gemme", DisplayDriver::LIGHT, TextAlign::Center);
 }
 
 bool ClockApplet::inputEditor(InputEvent ev) {
@@ -524,7 +524,7 @@ bool ClockApplet::inputEditor(InputEvent ev) {
       clockService().setAlarm((uint8_t)h24, (uint8_t)e.vals[1], true,
                               _app ? _app->epochSeconds() : 0,
                               _app ? _app->tzOffsetMinutes() : 0);
-      if (_host) _host->postToast("Alarm set");
+      if (_host) _host->postToast("Alarm indstillet");
     }
     e.open = false;
   } else if (ev == InputEvent::Back || ev == InputEvent::Cancel) {
@@ -601,7 +601,7 @@ bool ClockApplet::inputWorld(InputEvent ev) {
     if (_pickList.onInput(ev)) return true;
     if (ev == InputEvent::Select) {
       if (!svc.addCity((uint8_t)_pickList.selected()) && _host)
-        _host->postToast("Already added");
+        _host->postToast("Allerede tilføjet");
       _pickingCity = false;
       return true;
     }
@@ -622,7 +622,7 @@ bool ClockApplet::inputWorld(InputEvent ev) {
     svc.removeCity(sel);
     if (_worldList.selected() >= _worldModel.count())
       _worldList.setSelected(_worldModel.count() - 1);
-    if (_host) _host->postToast("City removed");
+    if (_host) _host->postToast("By fjernet");
     return true;
   }
   return false;
@@ -653,10 +653,10 @@ bool ClockApplet::inputPomodoro(InputEvent ev) {
     if (ev == InputEvent::Select) {
       if (row == PomoSetupModel::Auto) { s.setPmAutoAdvance(!s.pmAutoAdvance()); return true; }
       switch (row) {
-        case PomoSetupModel::Focus: _pomoStepper.configure("Focus min", s.pmFocusMin(), 5, 60); break;
-        case PomoSetupModel::Short: _pomoStepper.configure("Short break min", s.pmShortMin(), 1, 30); break;
-        case PomoSetupModel::Long:  _pomoStepper.configure("Long break min", s.pmLongMin(), 5, 45); break;
-        case PomoSetupModel::SetN:  _pomoStepper.configure("Blocks per set", s.pmSetCount(), 2, 8); break;
+        case PomoSetupModel::Focus: _pomoStepper.configure("Fokus min.", s.pmFocusMin(), 5, 60); break;
+        case PomoSetupModel::Short: _pomoStepper.configure("Kort pause min.", s.pmShortMin(), 1, 30); break;
+        case PomoSetupModel::Long:  _pomoStepper.configure("Lang pause min.", s.pmLongMin(), 5, 45); break;
+        case PomoSetupModel::SetN:  _pomoStepper.configure("Blokke pr. sæt", s.pmSetCount(), 2, 8); break;
       }
       _pomoStepRow = row;
       return true;
@@ -681,7 +681,7 @@ ClockApplet& clockApplet() {
   return a;
 }
 
-MISHMESH_REGISTER_APPLET_ICON(&clockApplet(), Placement::AppMenu, "Clock", 5,
+MISHMESH_REGISTER_APPLET_ICON(&clockApplet(), Placement::AppMenu, "Ur", 5,
                               (uint16_t)Icon::Clock);
 
 }  // namespace mishmesh

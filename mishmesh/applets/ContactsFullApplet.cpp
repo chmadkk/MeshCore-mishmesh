@@ -30,13 +30,13 @@ int ContactsFullApplet::onRender(Canvas& c) {
 
   int w = c.width(), h = c.height();
   c.drawGlyph(iconFont(), w / 2 - 6, 4, (uint16_t)Icon::Warning, DisplayDriver::LIGHT);
-  c.drawText(fontSubtitle(), w / 2, 19, "Contacts full", DisplayDriver::LIGHT, TextAlign::Center);
+  c.drawText(fontSubtitle(), w / 2, 19, "Kontaktliste fuld", DisplayDriver::LIGHT, TextAlign::Center);
 
   char buf[12];
   snprintf(buf, sizeof(buf), "%u/%u", (unsigned)_used, (unsigned)_max);
   c.drawText(fontNum(), w / 2, 33, buf, DisplayDriver::LIGHT, TextAlign::Center);
 
-  c.drawText(fontCaption(), w / 2, h - 7, "Press any key to dismiss",
+  c.drawText(fontCaption(), w / 2, h - 7, "Tryk på en tast for at lukke",
              DisplayDriver::LIGHT, TextAlign::Center);
   return 250;
 }

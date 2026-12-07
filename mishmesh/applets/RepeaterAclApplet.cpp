@@ -24,14 +24,14 @@ static void hex12(char* out, const uint8_t* pk) {
 
 const char* RepeaterAclApplet::ListModel_::label(int i) const {
   static char buf[24];
-  if (i >= p->_view.count) return "Add user";
+  if (i >= p->_view.count) return "Tilføj bruger";
   char h[13]; hex12(h, p->_view.entries[i].pubkey);
   snprintf(buf, sizeof(buf), "%s %s", h, roleName(p->_view.entries[i].perms));
   return buf;
 }
 
 // Level chooser model: Read-only / Read-write / Admin / Remove.
-static const char* const LEVEL_LABELS[] = {"Read-only", "Read-write", "Admin", "Remove"};
+static const char* const LEVEL_LABELS[] = {"Kun læsning", "Læs og skriv", "Admin", "Fjern"};
 static StaticListModel s_levelModel(LEVEL_LABELS, 4);
 static const uint8_t LEVEL_PERMS[4] = {1, 2, 3, 0};   // RO, RW, Admin, Remove(=0)
 
@@ -103,13 +103,13 @@ int RepeaterAclApplet::onRender(Canvas& c) {
     }
   }
 
-  int bh = drawTopBar(c, _bar, _name[0] ? _name : "Access", _app, w);
+  int bh = drawTopBar(c, _bar, _name[0] ? _name : "Adgang", _app, w);
   int top = bh + 1, bottom = h - caph - 1;
   if (_phase == Phase::Loading) {
-    c.drawTextCentered(fontBody(), 0, top, w, bottom - top, "Loading...", DisplayDriver::LIGHT);
+    c.drawTextCentered(fontBody(), 0, top, w, bottom - top, "Indlæser...", DisplayDriver::LIGHT);
   } else {
     _menu.draw(c, 0, top, w, bottom - top);
-    const char* status = _phase == Phase::Busy ? "Working..." : (_view.count == 0 ? "No users" : _status);
+    const char* status = _phase == Phase::Busy ? "Arbejder..." : (_view.count == 0 ? "Ingen brugere" : _status);
     c.drawText(cap, 2, bottom, status, DisplayDriver::LIGHT, TextAlign::Left);
   }
   if (_phase == Phase::Level) {

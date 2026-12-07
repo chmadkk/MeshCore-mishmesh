@@ -20,7 +20,7 @@ public:
   static const int MAX_FIELDS = 4;
   static const int FIELD_CAP  = 132;   // owner.info (120) / public key (64 hex) both fit
 
-  RepeaterSettingsPanel() : Applet("Settings") {}
+  RepeaterSettingsPanel() : Applet("Indstillinger") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void setModel(const SettingFieldDef* defs, int n, const char* title);   // call before push
   void onStart(AppletContext& ctx) override;
@@ -41,7 +41,7 @@ public:
 
   // ListModel (form-mode field rows + Save button at _n)
   int count() const override { return hasEditable() ? _n + 1 : _n; }
-  const char* label(int i) const override { return (i >= 0 && i < _n) ? _defs[i].label : "Save"; }
+  const char* label(int i) const override { return (i >= 0 && i < _n) ? _defs[i].label : "Gem"; }
   const char* value(int i) const override { return (i >= 0 && i < _n) ? displayValueForTest(i) : nullptr; }
   bool isButton(int i) const override { return hasEditable() && i == _n; }
 
@@ -55,7 +55,7 @@ private:
   char     _name[32] = {0};
   const SettingFieldDef* _defs = nullptr;
   int      _n = 0;
-  const char* _title = "Settings";
+  const char* _title = "Indstillinger";
   StatusBar _bar;
   int      _editIdx = -1;
   Phase    _phase = Phase::List;

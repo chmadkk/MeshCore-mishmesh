@@ -38,7 +38,7 @@ class HomeApplet : public Applet {
   // out from under the next two. Armed on a Back, cleared by the third one.
   bool     _sleepArmed = false;
 public:
-  HomeApplet() : Applet("Home"), _menu(nullptr), _host(nullptr), _app(nullptr) {}
+  HomeApplet() : Applet("Hjem"), _menu(nullptr), _host(nullptr), _app(nullptr) {}
 
   void setMenu(Applet* m) { _menu = m; }
   void setLock(Applet* l) { _lock = l; }

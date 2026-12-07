@@ -33,15 +33,15 @@ void decodeTelemetry(const uint8_t* lpp, uint8_t len, TelemetryView& out) {
 
 const char* telemTypeName(uint8_t t) {
   switch (t) {
-    case LPP_VOLTAGE:             return "Voltage";
+    case LPP_VOLTAGE:             return "Spænding";
     case LPP_TEMPERATURE:         return "Temp";
-    case LPP_RELATIVE_HUMIDITY:   return "Humidity";
-    case LPP_BAROMETRIC_PRESSURE: return "Pressure";
-    case LPP_CURRENT:             return "Current";
-    case LPP_POWER:               return "Power";
-    case LPP_ALTITUDE:            return "Altitude";
+    case LPP_RELATIVE_HUMIDITY:   return "Luftfugtighed";
+    case LPP_BAROMETRIC_PRESSURE: return "Lufttryk";
+    case LPP_CURRENT:             return "Aktuel";
+    case LPP_POWER:               return "Effekt";
+    case LPP_ALTITUDE:            return "Højde";
     case LPP_GPS:                 return "GPS";
-    default:                      return "Field";
+    default:                      return "Felt";
   }
 }
 

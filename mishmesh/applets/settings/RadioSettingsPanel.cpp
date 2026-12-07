@@ -14,12 +14,12 @@ namespace mishmesh {
 
 const char* RadioSettingsPanel::Model::label(int i) const {
   switch (i) {
-    case 0: return "Preset";
-    case 1: return "Frequency";
-    case 2: return "Bandwidth";
-    case 3: return "Spreading factor";
-    case 4: return "Coding rate";
-    case 5: return "Transmit power";
+    case 0: return "Profil";
+    case 1: return "Frekvens";
+    case 2: return "Båndbredde";
+    case 3: return "Spredningsfaktor";
+    case 4: return "Kodningsrate";
+    case 5: return "Sendeeffekt";
     default: return "Repeater";
   }
 }
@@ -29,7 +29,7 @@ const char* RadioSettingsPanel::Model::value(int i) const {
   switch (i) {
     case 0: {
       int m = matchPreset(cfg->freqMhz, cfg->bwKhz, cfg->sf, cfg->cr);
-      return m >= 0 ? PRESETS[m].name : "Custom";
+      return m >= 0 ? PRESETS[m].name : "Tilpasset";
     }
     case 5:
       return formatTxPower(vbuf, sizeof(vbuf), cfg->txPowerDbm, app ? app->txPaTable() : nullptr);
@@ -37,7 +37,7 @@ const char* RadioSettingsPanel::Model::value(int i) const {
       return formatRadioField(vbuf, sizeof(vbuf), i, *cfg);
     default:   // Repeater: Off, or the active off-grid frequency
       if (cfg->repeater) { snprintf(vbuf, sizeof(vbuf), "%.3f MHz", cfg->freqMhz); return vbuf; }
-      return "Off";
+      return "Fra";
   }
 }
 
@@ -96,14 +96,14 @@ void RadioSettingsPanel::onTxDone(void* ctx, const char* text) {
 
 void RadioSettingsPanel::editFrequency() {
   snprintf(_scratch, sizeof(_scratch), "%g", _staged.freqMhz);
-  keypadApplet().configureNumeric(_scratch, sizeof(_scratch) - 1, "Frequency (MHz)",
+  keypadApplet().configureNumeric(_scratch, sizeof(_scratch) - 1, "Frekvens (MHz)",
                                   &RadioSettingsPanel::onFreqDone, this);
   if (_host) _host->push(&keypadApplet());
 }
 void RadioSettingsPanel::editTxPower() {
   snprintf(_scratch, sizeof(_scratch), "%d", (int)_staged.txPowerDbm);
   // Behind a PA the number typed is the chip drive level, not the output.
-  const char* title = (_app && _app->txPaTable()) ? "Chip power (dBm)" : "TX power (dBm)";
+  const char* title = (_app && _app->txPaTable()) ? "Chipeffekt (dBm)" : "TX power (dBm)";
   keypadApplet().configureNumeric(_scratch, sizeof(_scratch) - 1, title,
                                   &RadioSettingsPanel::onTxDone, this);
   if (_host) _host->push(&keypadApplet());
@@ -119,15 +119,15 @@ bool RadioSettingsPanel::onInput(InputEvent ev) {
       return true;
     case 1: editFrequency(); return true;
     case 2:
-      radioValuePickerApplet().configure(this, RadioField::Bandwidth, "Bandwidth");
+      radioValuePickerApplet().configure(this, RadioField::Bandwidth, "Båndbredde");
       if (_host) _host->push(&radioValuePickerApplet());
       return true;
     case 3:
-      radioValuePickerApplet().configure(this, RadioField::SF, "Spreading factor");
+      radioValuePickerApplet().configure(this, RadioField::SF, "Spredningsfaktor");
       if (_host) _host->push(&radioValuePickerApplet());
       return true;
     case 4:
-      radioValuePickerApplet().configure(this, RadioField::CR, "Coding rate");
+      radioValuePickerApplet().configure(this, RadioField::CR, "Kodningsrate");
       if (_host) _host->push(&radioValuePickerApplet());
       return true;
     case 5: editTxPower(); return true;

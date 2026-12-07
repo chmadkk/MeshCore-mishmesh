@@ -9,7 +9,7 @@ namespace mishmesh {
 
 class MessagesApplet : public Applet {
 public:
-  MessagesApplet() : Applet("Messages") {}
+  MessagesApplet() : Applet("Beskeder") {}
   void onStart(AppletContext& ctx) override;
   void onForeground() override;
   int  onRender(Canvas& c) override;

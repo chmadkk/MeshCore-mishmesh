@@ -8,7 +8,7 @@
 
 namespace mishmesh {
 
-TimezonePickerApplet::TimezonePickerApplet() : Applet("Time zone") {}
+TimezonePickerApplet::TimezonePickerApplet() : Applet("Tidszone") {}
 
 int TimezonePickerApplet::count() const { return worldCityCount(); }
 
@@ -37,7 +37,7 @@ void TimezonePickerApplet::onStart(AppletContext& ctx) {
 
 int TimezonePickerApplet::onRender(Canvas& c) {
   int w = c.width(), h = c.height();
-  int barH = drawTopBar(c, _bar, "Time zone", _app, w);   // title + battery
+  int barH = drawTopBar(c, _bar, "Tidszone", _app, w);   // title + battery
   _list.draw(c, 0, barH + 1, w, h - barH - 1);
   return _list.needsAnimation() ? ListMenu::TICK_MS : 500;
 }

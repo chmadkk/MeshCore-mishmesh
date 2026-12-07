@@ -17,9 +17,9 @@ enum class WakeOverride : uint8_t { Default = 0, On = 1, Off = 2 };
 // Short label for the ChatMenu "Notifications" row value column.
 inline const char* notifyLevelShortLabel(NotifyLevel lvl) {
   switch (lvl) {
-    case NotifyLevel::Mute:         return "Mute";
-    case NotifyLevel::MentionsOnly: return "Mentions";
-    default:                        return "All";
+    case NotifyLevel::Mute:         return "Lydløs";
+    case NotifyLevel::MentionsOnly: return "Omtaler";
+    default:                        return "Alle";
   }
 }
 

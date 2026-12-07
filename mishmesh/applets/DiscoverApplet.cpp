@@ -10,8 +10,8 @@
 namespace mishmesh {
 
 const char* DiscoverApplet::Model::label(int i) const {
-  if (i == 0) return "Discover Repeaters";
-  if (i == 1) return "Discover Sensors";
+  if (i == 0) return "Find repeatere";
+  if (i == 1) return "Find sensorer";
   static char buf[16];
   ContactsService::DiscoverResultView r;
   if (!_svc || !_svc->getDiscoverResult(i - 2, r)) return "";
@@ -37,7 +37,7 @@ const char* DiscoverApplet::Model::value(int i) const {
   return buf;
 }
 
-DiscoverApplet::DiscoverApplet() : Applet("Discover") {}
+DiscoverApplet::DiscoverApplet() : Applet("Søg") {}
 
 void DiscoverApplet::onStart(AppletContext& ctx) {
   _app = ctx.app; _svc = ctx.contacts; _host = ctx.host;
@@ -54,9 +54,9 @@ int DiscoverApplet::onRender(Canvas& c) {
   // the service reports new results.
   if (_svc && _svc->discoverSeq() != _seenSeq) _seenSeq = _svc->discoverSeq();
 
-  const char* status = scanning() ? "Scanning..."
+  const char* status = scanning() ? "Søger..."
                      : (_svc && _svc->discoverResultCount() > 0 ? nullptr
-                        : "No nodes found - press to scan");
+                        : "Ingen noder - tryk for at søge");
   int top = 0;
   if (status) {
     c.drawText(fontBody(), 2, 2, status, DisplayDriver::LIGHT);
@@ -70,7 +70,7 @@ void DiscoverApplet::startScan(uint8_t advTypeMask) {
   if (scanning() || !_svc) return;                 // one request per window
   if (_svc->startNodeDiscover(advTypeMask)) {
     _seenSeq = _svc->discoverSeq();
-    if (_host) _host->postToast("Discovery sent");
+    if (_host) _host->postToast("Søgning sendt");
   }
 }
 

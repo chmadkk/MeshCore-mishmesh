@@ -9,7 +9,7 @@ namespace mishmesh {
 
 class MessagePathApplet : public Applet {
 public:
-  MessagePathApplet() : Applet("Path") {}
+  MessagePathApplet() : Applet("Rute") {}
   void setTarget(const ConvoKey& k, int msgIdx) { _key = k; _idx = msgIdx; }
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

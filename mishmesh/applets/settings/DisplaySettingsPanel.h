@@ -44,7 +44,7 @@ ChoicePickerPanel& choicePicker();
 // none of them are about the home face.
 class DisplaySettingsPanel : public SettingsPanel {
 public:
-  const char* title() const override { return "Display"; }
+  const char* title() const override { return "Skærm"; }
   void begin(AppletContext& ctx) override;
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;
   bool onInput(InputEvent ev) override;

@@ -4,12 +4,12 @@
 
 namespace mishmesh {
 
-void PingDialog::setWaiting() { _text.clear(); _text.addLine("Pinging..."); }
-void PingDialog::setTimeout() { _text.clear(); _text.addLine("No response"); }
+void PingDialog::setWaiting() { _text.clear(); _text.addLine("Pinger..."); }
+void PingDialog::setTimeout() { _text.clear(); _text.addLine("Intet svar"); }
 
 void PingDialog::setReplied(uint32_t rttMs, float snrUs, float snrThem) {
   _text.clear();
-  _text.addf("Round trip: %u ms", rttMs);
+  _text.addf("Svartid: %u ms", rttMs);
   _text.addf("SNR us: %.1f dB", (double)snrUs);
   _text.addf("SNR them: %.1f dB", (double)snrThem);
 }

@@ -67,16 +67,16 @@ void QuickDrawer::stateLabel(int t, char* out, int cap) const {
   switch (t) {
     case Ble: {
       bool en = _app && _app->bleEnabled();
-      if (!en) snprintf(out, cap, "Bluetooth - off");
-      else if (_app->bleConnected()) snprintf(out, cap, "Bluetooth - connected");
+      if (!en) snprintf(out, cap, "Bluetooth - fra");
+      else if (_app->bleConnected()) snprintf(out, cap, "Bluetooth - tilsluttet");
       else if (_app->blePin())   // waiting for a client: show what pairing asks for
         snprintf(out, cap, "BT PIN %u", (unsigned)_app->blePin());
-      else snprintf(out, cap, "Bluetooth - on");
+      else snprintf(out, cap, "Bluetooth - til");
       break;
     }
     case Sound: {
       uint8_t v = _sound ? (uint8_t)_sound->volume() : 2;
-      snprintf(out, cap, "Sound - %s", volumeLevelName(v));
+      snprintf(out, cap, "Lyd - %s", volumeLevelName(v));
       break;
     }
     case Gps:
@@ -88,10 +88,10 @@ void QuickDrawer::stateLabel(int t, char* out, int cap) const {
       else snprintf(out, cap, "GPS - fix");
       break;
     case Advert:
-      snprintf(out, cap, "Advert - hold: flood");
+      snprintf(out, cap, "Annoncér - hold for flood");
       break;
     default:
-      snprintf(out, cap, "Theme - %s", uiPrefs().darkMode() ? "dark" : "light");
+      snprintf(out, cap, "Tema - %s", uiPrefs().darkMode() ? "dark" : "light");
       break;
   }
 }
@@ -106,15 +106,15 @@ void QuickDrawer::activate(bool longPress) {
       break;
     case Gps:
       if (!_app) break;
-      if (!_app->gpsSupported()) { if (_host) _host->postToast("No GPS"); break; }
+      if (!_app->gpsSupported()) { if (_host) _host->postToast("Ingen GPS"); break; }
       _app->setGpsEnabled(!_app->gpsEnabled());
       break;
     case Advert: {
       if (!_app) break;
       bool ok = _app->sendAdvert(longPress);
       if (_host)
-        _host->postToast(!ok ? "Advert failed"
-                             : longPress ? "Flood advert sent" : "Zero-hop advert sent");
+        _host->postToast(!ok ? "Annoncering fejlede"
+                             : longPress ? "Flood-annonce sendt" : "Nulhop-annonce sendt");
       break;
     }
     default:

@@ -18,7 +18,7 @@ static void wakeHomeStepLabel(int idx, char* out, uint16_t cap) {
 }
 
 static const char* brightnessLabel(int idx) {
-  static const char* const LABELS[] = { "Low", "Medium", "High" };
+  static const char* const LABELS[] = { "Lav", "Mellem", "Høj" };
   return LABELS[idx < 3 ? idx : 2];
 }
 
@@ -28,11 +28,11 @@ static void brightnessStepLabel(int idx, char* out, uint16_t cap) {
 
 // Quarter turns clockwise from the variant's landscape default.
 static const char* const ROTATION_LABELS[UiPrefs::ROTATIONS] = {
-  "Landscape", "Portrait", "Landscape flipped", "Portrait flipped"
+  "Liggende", "Stående", "Liggende vendt", "Stående vendt"
 };
 // Auto first: following the screen is what rotating it is for.
 static const char* const INPUT_LABELS[UiPrefs::ROTATIONS + 1] = {
-  "Auto", "Landscape", "Portrait", "Landscape flipped", "Portrait flipped"
+  "Auto", "Liggende", "Stående", "Liggende vendt", "Stående vendt"
 };
 
 void ChoicePickerPanel::configure(const char* title, const char* const* labels, int count,
@@ -105,21 +105,21 @@ int DisplaySettingsPanel::Model::count() const {
 
 const char* DisplaySettingsPanel::Model::label(int i) const {
   switch (rowAt(i)) {
-    case InterfaceSize:    return "Interface size";
-    case Orientation:      return "Orientation";
-    case InputRotation:    return "Controls";
-    case ScreenSleep:      return "Screen sleep";
-    case WakeHome:         return "Return to home";
-    case SleepFace:        return "Sleep screen";
-    case SleepOrientation: return "Sleep orientation";
-    case ScreenBrightness: return "Screen brightness";
+    case InterfaceSize:    return "Visningsstørrelse";
+    case Orientation:      return "Retning";
+    case InputRotation:    return "Betjening";
+    case ScreenSleep:      return "Skærmhvile";
+    case WakeHome:         return "Til startskærm";
+    case SleepFace:        return "Hvileskærm";
+    case SleepOrientation: return "Hvileretning";
+    case ScreenBrightness: return "Lysstyrke";
   }
   return "";
 }
 
 const char* DisplaySettingsPanel::Model::value(int i) const {
   switch (rowAt(i)) {
-    case InterfaceSize:    return uiPrefs().uiScale() > 1 ? "Large" : "Standard";
+    case InterfaceSize:    return uiPrefs().uiScale() > 1 ? "Stor" : "Standard";
     case Orientation:      return ROTATION_LABELS[uiPrefs().rotation()];
     case InputRotation:    return uiPrefs().inputRotation() == UiPrefs::INPUT_AUTO
                                     ? "Auto" : ROTATION_LABELS[uiPrefs().inputRotation()];
@@ -195,45 +195,45 @@ bool DisplaySettingsPanel::onInput(InputEvent ev) {
         break;
       }
       case Model::Orientation:
-        pushPicker("Orientation", ROTATION_LABELS, UiPrefs::ROTATIONS,
+        pushPicker("Retning", ROTATION_LABELS, UiPrefs::ROTATIONS,
                    uiPrefs().rotation(), &commitRotation);
         break;
       case Model::InputRotation:
-        pushPicker("Controls", INPUT_LABELS, UiPrefs::ROTATIONS + 1,
+        pushPicker("Betjening", INPUT_LABELS, UiPrefs::ROTATIONS + 1,
                    uiPrefs().inputRotation() == UiPrefs::INPUT_AUTO
                        ? 0 : uiPrefs().inputRotation() + 1,
                    &commitInputRotation);
         break;
       case Model::ScreenSleep:
         if (_model.app) {
-          _stepper.configure("Screen sleep", _model.app->screenSleepIndex(),
+          _stepper.configure("Skærmhvile", _model.app->screenSleepIndex(),
                              0, SCREEN_SLEEP_COUNT - 1, sleepStepLabel);
           _editingSleep = true;
         }
         break;
       case Model::WakeHome:
         if (_model.app) {
-          _stepper.configure("Return to home", _model.app->wakeHomeIndex(),
+          _stepper.configure("Til startskærm", _model.app->wakeHomeIndex(),
                              0, WAKE_HOME_COUNT - 1, wakeHomeStepLabel);
           _editingWakeHome = true;
         }
         break;
       case Model::SleepFace:
         if (_model.app) {
-          pushPicker("Sleep screen", sleepScreenLabels(), SLEEP_SCREEN_COUNT,
+          pushPicker("Hvileskærm", sleepScreenLabels(), SLEEP_SCREEN_COUNT,
                      _model.app->sleepScreenIndex(), &commitSleepFace);
         }
         break;
       case Model::SleepOrientation:
         if (_model.app) {
-          pushPicker("Sleep orientation", sleepOrientLabels(), SLEEP_ORIENT_COUNT,
+          pushPicker("Hvileretning", sleepOrientLabels(), SLEEP_ORIENT_COUNT,
                      _model.app->sleepOrientation(), &commitSleepOrientation);
         }
         break;
       case Model::ScreenBrightness:
         if (_model.app) {
           _brightnessRestore = _model.app->screenBrightnessIndex();
-          _stepper.configure("Screen brightness", _brightnessRestore,
+          _stepper.configure("Lysstyrke", _brightnessRestore,
                              0, 2, brightnessStepLabel);
           _editingBrightness = true;
         }

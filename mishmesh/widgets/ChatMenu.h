@@ -31,11 +31,11 @@ public:
   // Shows `name` in the Region row's value column, or "None" when empty/null.
   void setRegion(const char* name) {
     if (name && name[0]) { copyStr(_region, sizeof(_region), name); }
-    else strcpy(_region, "None");
+    else strcpy(_region, "Ingen");
   }
   // Shows `s` in the Notifications row's value column ("All"/"Mentions"/"Mute").
   void setNotifyLabel(const char* s) {
-    copyStr(_notify, sizeof(_notify), s ? s : "All");
+    copyStr(_notify, sizeof(_notify), s ? s : "Alle");
   }
   void reset() {
     _menu.setModel(&_model); _menu.setRowHeight(ROW_H); _menu.resetSelection();
@@ -81,11 +81,11 @@ private:
   bool _confirming = false;
   Result _pending = Result::None;    // latched until takeResult()
   const char* _toast = nullptr;
-  char _region[32] = "None";         // region row value (caller-supplied via setRegion)
-  char _notify[12] = "All";          // Notifications row value (caller-supplied)
+  char _region[32] = "Ingen";         // region row value (caller-supplied via setRegion)
+  char _notify[12] = "Alle";          // Notifications row value (caller-supplied)
   struct Model : ListModel {
-    const char* region = "None";     // points at the owner's _region buffer
-    const char* notify = "All";      // points at the owner's _notify buffer
+    const char* region = "Ingen";     // points at the owner's _region buffer
+    const char* notify = "Alle";      // points at the owner's _notify buffer
     bool isChannel = false;          // channels expose the extra "Share" row
     enum Action : uint8_t { ARegion, ANotify, AShare, AClear, AMarkUnread, ADelete };
     // Visible order: Region, Notifications, [Share], Clear, Mark unread, Delete.
@@ -100,11 +100,11 @@ private:
     const char* label(int i) const override {
       switch (actionAt(i)) {
         case ARegion:     return "Region";
-        case ANotify:     return "Notifications";
-        case AShare:      return "Share";
-        case AClear:      return "Clear chat";
-        case AMarkUnread: return "Mark unread";
-        default:          return "Delete chat";
+        case ANotify:     return "Beskeder og lyd";
+        case AShare:      return "Del";
+        case AClear:      return "Ryd chat";
+        case AMarkUnread: return "Markér ulæst";
+        default:          return "Slet chat";
       }
     }
     const char* value(int i) const override {

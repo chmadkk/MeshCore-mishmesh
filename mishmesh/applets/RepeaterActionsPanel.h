@@ -15,7 +15,7 @@ class RepeaterActionsPanel : public Applet {
 public:
   enum class Phase : uint8_t { Idle, Busy };
 
-  RepeaterActionsPanel() : Applet("Actions") {}
+  RepeaterActionsPanel() : Applet("Handlinger") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

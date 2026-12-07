@@ -10,11 +10,11 @@ namespace mishmesh {
 // Human label for an ADV_TYPE_* / ContactKind value.
 inline const char* contactTypeName(uint8_t t) {
   switch (t) {
-    case (uint8_t)ContactKind::Chat:     return "User";
+    case (uint8_t)ContactKind::Chat:     return "Bruger";
     case (uint8_t)ContactKind::Repeater: return "Repeater";
-    case (uint8_t)ContactKind::Room:     return "Room";
+    case (uint8_t)ContactKind::Room:     return "Rum";
     case (uint8_t)ContactKind::Sensor:   return "Sensor";
-    default:                             return "Contact";
+    default:                             return "Kontakt";
   }
 }
 

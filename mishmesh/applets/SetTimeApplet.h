@@ -11,7 +11,7 @@ namespace mishmesh {
 // commits (local -> UTC via the current tz offset) and pops; Back cancels.
 class SetTimeApplet : public Applet {
 public:
-  SetTimeApplet() : Applet("Set Time") {}
+  SetTimeApplet() : Applet("Indstil ur") {}
 
   void configure(AppServices* app);   // seed from current local time; call before push
 

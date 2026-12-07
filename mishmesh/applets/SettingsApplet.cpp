@@ -41,17 +41,17 @@ static bool devBuildOnly(const AppletContext&) {
 }
 
 const SettingsApplet::Entry SettingsApplet::ENTRIES[ENTRY_COUNT] = {
-  { "Home",        homePanelPtr,       (uint16_t)Icon::Home,      always    },
-  { "Display",     displayPanelPtr,    (uint16_t)Icon::Sun,       always    },
-  { "Battery",     batteryPanelPtr,    (uint16_t)Icon::BatteryFull, always },
-  { "Contacts",    contactsPanelPtr,   (uint16_t)Icon::Users,     always    },
-  { "Messages",    messagesPanelPtr,   (uint16_t)Icon::Message,   always    },
-  { "Advert",      advertPanelPtr,     (uint16_t)Icon::Radio,     always    },
+  { "Hjem",        homePanelPtr,       (uint16_t)Icon::Home,      always    },
+  { "Skærm",     displayPanelPtr,    (uint16_t)Icon::Sun,       always    },
+  { "Batteri",     batteryPanelPtr,    (uint16_t)Icon::BatteryFull, always },
+  { "Kontakter",    contactsPanelPtr,   (uint16_t)Icon::Users,     always    },
+  { "Beskeder",    messagesPanelPtr,   (uint16_t)Icon::Message,   always    },
+  { "Annoncering",      advertPanelPtr,     (uint16_t)Icon::Radio,     always    },
   { "Radio",       radioPanelPtr,      (uint16_t)Icon::Wifi,      always    },
-  { "Time & date", timePanelPtr,       (uint16_t)Icon::Clock,     always    },
-  { "Experimental", experimentalPanelPtr, (uint16_t)Icon::Sliders, always   },
-  { "System Info", systemInfoPanelPtr, (uint16_t)Icon::Chip,      always    },
-  { "Reset onboarding", devResetPanelPtr, (uint16_t)Icon::Reload, devBuildOnly },
+  { "Tid og dato", timePanelPtr,       (uint16_t)Icon::Clock,     always    },
+  { "Forsøgsfunktioner", experimentalPanelPtr, (uint16_t)Icon::Sliders, always   },
+  { "Systeminfo", systemInfoPanelPtr, (uint16_t)Icon::Chip,      always    },
+  { "Nulstil opsætning", devResetPanelPtr, (uint16_t)Icon::Reload, devBuildOnly },
 };
 
 int SettingsApplet::Model::count() const { return owner ? owner->_visibleCount : 0; }
@@ -67,7 +67,7 @@ uint16_t SettingsApplet::Model::icon(int i) const {
 void SettingsApplet::onStart(AppletContext& ctx) {
   _host = ctx.host;
   _app  = ctx.app;
-  _bar.setTitle("Settings");
+  _bar.setTitle("Indstillinger");
   _visibleCount = 0;
   for (int i = 0; i < ENTRY_COUNT; i++) {
     if (ENTRIES[i].available(ctx)) _visible[_visibleCount++] = i;
@@ -103,6 +103,6 @@ bool SettingsApplet::onInput(InputEvent ev) {
 
 static SettingsApplet s_settings;
 MISHMESH_REGISTER_APPLET_ICON(&s_settings, ::mishmesh::Placement::AppMenu,
-                              "Settings", 9, (uint16_t)::mishmesh::Icon::Settings);
+                              "Indstillinger", 9, (uint16_t)::mishmesh::Icon::Settings);
 
 }  // namespace mishmesh

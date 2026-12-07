@@ -20,13 +20,13 @@ static void fmtDur(char* out, size_t cap, uint32_t ms) {
                                (unsigned)(s / 3600u), (unsigned)((s / 60u) % 60u));
 }
 
-AirtimeApplet::AirtimeApplet() : Applet("Airtime") {}
+AirtimeApplet::AirtimeApplet() : Applet("Sendetid") {}
 
 void AirtimeApplet::onStart(AppletContext& ctx) {
   _app = ctx.app;
   _tabs.clear();
   _tabs.addTab("Budget", (uint16_t)Icon::Hourglass);   // duty-cycle time budget
-  _tabs.addTab("History", (uint16_t)Icon::Radio);      // RF activity over time
+  _tabs.addTab("Historik", (uint16_t)Icon::Radio);      // RF activity over time
   _tab = 0;
   _tabs.setSelected(0);
 }
@@ -41,7 +41,7 @@ int AirtimeApplet::onRender(Canvas& c) {
 
   if (!_app || !_app->airtimeStats(_st)) {
     c.drawText(fontBody(), w / 2, bodyY + bodyH / 2 - c.fontHeight(fontBody()) / 2,
-               "No airtime data", DisplayDriver::LIGHT, TextAlign::Center);
+               "Ingen sendetidsdata", DisplayDriver::LIGHT, TextAlign::Center);
     return 1000;
   }
   return _tab == TAB_HISTORY ? renderHistory(c, bodyY, bodyH)
@@ -105,7 +105,7 @@ int AirtimeApplet::renderHistory(Canvas& c, int y, int h) {
   const AirtimeHistory* hist = _st.history;
   if (!hist) {
     c.drawText(fontBody(), w / 2, y + h / 2 - c.fontHeight(fontBody()) / 2,
-               "No history", DisplayDriver::LIGHT, TextAlign::Center);
+               "Ingen historik", DisplayDriver::LIGHT, TextAlign::Center);
     return 1000;
   }
 
@@ -167,7 +167,7 @@ AirtimeApplet& airtimeApplet() {
   return a;
 }
 
-MISHMESH_REGISTER_APPLET_ICON(&airtimeApplet(), Placement::AppMenu, "Airtime", 6,
+MISHMESH_REGISTER_APPLET_ICON(&airtimeApplet(), Placement::AppMenu, "Sendetid", 6,
                               (uint16_t)Icon::Zap);   // lightning = transmit airtime
 
 }  // namespace mishmesh

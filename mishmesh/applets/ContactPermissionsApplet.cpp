@@ -8,11 +8,11 @@
 namespace mishmesh {
 
 static const char* ROW_LABELS[ContactPermissionsApplet::ROW_COUNT] = {
-  "Allow telemetry", "Include location", "Include sensors",
+  "Tillad telemetri", "Medtag position", "Medtag sensorer",
 };
 
 ContactPermissionsApplet::ContactPermissionsApplet()
-    : Applet("Permissions"), _host(nullptr), _app(nullptr), _svc(nullptr), _perms(0) {
+    : Applet("Rettigheder"), _host(nullptr), _app(nullptr), _svc(nullptr), _perms(0) {
   _pubkey[0] = 0; _name[0] = 0;
 }
 

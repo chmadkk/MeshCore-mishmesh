@@ -16,7 +16,7 @@ class QuickActionPickerPanel : public SettingsPanel, public ListModel {
 public:
   void setSlot(int slot) { _slot = slot; }   // call before begin/push
 
-  const char* title() const override { return _slot == UiPrefs::SLOT_LEFT ? "Left shortcut" : "Right shortcut"; }
+  const char* title() const override { return _slot == UiPrefs::SLOT_LEFT ? "Venstre genvej" : "Højre genvej"; }
   void begin(AppletContext& ctx) override;
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;
   bool onInput(InputEvent ev) override;
@@ -41,7 +41,7 @@ QuickActionPickerPanel& quickActionPicker();
 // to the Display panel - they are about the panel, not this screen.
 class HomeSettingsPanel : public SettingsPanel {
 public:
-  const char* title() const override { return "Home"; }
+  const char* title() const override { return "Hjem"; }
   void begin(AppletContext& ctx) override;
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;
   bool onInput(InputEvent ev) override;

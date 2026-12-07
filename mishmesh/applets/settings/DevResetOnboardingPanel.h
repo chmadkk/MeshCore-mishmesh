@@ -10,9 +10,9 @@ namespace mishmesh {
 // the settings detail pops back to the list.
 class DevResetOnboardingPanel : public SettingsPanel {
 public:
-  const char* title() const override { return "Reset onboarding"; }
+  const char* title() const override { return "Nulstil opsætning"; }
   void begin(AppletContext& ctx) override { _app = ctx.app; }
-  void onShow() override { _confirm.configure("Reset onboarding & reboot?"); }
+  void onShow() override { _confirm.configure("Nulstil opsætning og genstart?"); }
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;
   bool onInput(InputEvent ev) override;
 

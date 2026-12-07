@@ -186,9 +186,9 @@ int LockApplet::onRender(Canvas& c) {
     }
   }
 
-  const char* hint = (_mode == Unlocking) ? "Unlocked"
-                   : (_mode == Locking)   ? "Locked"
-                                          : "Back x3 to unlock";
+  const char* hint = (_mode == Unlocking) ? "Låst op"
+                   : (_mode == Locking)   ? "Låst"
+                                          : "Lås op med 3 x tilbage";
   c.drawText(f, w / 2, textY, hint, DisplayDriver::LIGHT, TextAlign::Center);
 
   if (_flash) _flash--;

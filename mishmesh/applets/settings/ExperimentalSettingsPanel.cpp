@@ -6,7 +6,7 @@
 namespace mishmesh {
 
 const char* ExperimentalSettingsPanel::Model::label(int i) const {
-  return i == PathHash ? "Path hash size" : "";
+  return i == PathHash ? "Rutehashlængde" : "";
 }
 
 const char* ExperimentalSettingsPanel::Model::value(int i) const {

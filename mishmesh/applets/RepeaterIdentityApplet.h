@@ -15,7 +15,7 @@ namespace mishmesh {
 // Host-safe (keygen is behind the ContactsService::makeIdentityHex seam).
 class RepeaterIdentityApplet : public Applet {
 public:
-  RepeaterIdentityApplet() : Applet("Identity") {}
+  RepeaterIdentityApplet() : Applet("Identitet") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void onStart(AppletContext& ctx) override;
   void onForeground() override;

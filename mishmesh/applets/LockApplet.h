@@ -14,7 +14,7 @@ namespace mishmesh {
 // beneath) and opts into keepOnWake so a sleep/wake never drops the lock.
 class LockApplet : public Applet {
 public:
-  LockApplet() : Applet("Lock") {}
+  LockApplet() : Applet("Lås") {}
 
   void onStart(AppletContext& ctx) override;
   void onSleep() override;

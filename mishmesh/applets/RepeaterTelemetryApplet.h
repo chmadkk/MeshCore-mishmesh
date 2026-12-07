@@ -9,7 +9,7 @@ namespace mishmesh {
 // renders the decoded fields via the existing TelemetryDialog. Launch-only. Host-safe.
 class RepeaterTelemetryApplet : public Applet {
 public:
-  RepeaterTelemetryApplet() : Applet("Telemetry") {}
+  RepeaterTelemetryApplet() : Applet("Telemetri") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

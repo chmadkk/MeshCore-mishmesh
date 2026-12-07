@@ -137,17 +137,17 @@ int RepeaterRadioPanel::onRender(Canvas& c) {
 
   // Loading screen: while fetching, show a centered "Loading..." and skip the form.
   if (_phase == Phase::Loading) {
-    c.drawTextCentered(body, 0, top, w, bottom - top, "Loading...", DisplayDriver::LIGHT);
+    c.drawTextCentered(body, 0, top, w, bottom - top, "Indlæser...", DisplayDriver::LIGHT);
   } else {
     // Field rows + a Save button row (model-driven; see label()/value()/isButton()).
     _view.draw(c, 0, top, w, bottom - top);
   }
 
   const char* status = "";
-  if (_phase == Phase::Saving) status = "Saving...";
-  else if (_saveFailed) status = "Save failed";
-  else if (_rebootNote) status = "Saved - reboot to apply";
-  else if (anyDirty()) status = "Select Save to apply";
+  if (_phase == Phase::Saving) status = "Gemmer...";
+  else if (_saveFailed) status = "Kunne ikke gemme";
+  else if (_rebootNote) status = "Gemt - genstart for at anvende";
+  else if (anyDirty()) status = "Vælg Gem for at anvende";
   c.drawText(cap, 2, bottom, status, DisplayDriver::LIGHT, TextAlign::Left);
 
   if (_phase == Phase::Confirm) _confirm.draw(c, 0, 0, w, h);
@@ -178,13 +178,13 @@ bool RepeaterRadioPanel::onInput(InputEvent ev) {
       case 0: radioPresetPickerApplet().configure(this); _phase = Phase::Editing;
               if (_host) _host->push(&radioPresetPickerApplet()); return true;
       case 1: _editField = 1; _scratch[0] = 0;
-              keypadApplet().configureNumeric(_scratch, sizeof(_scratch) - 1, "Frequency (MHz)", &RepeaterRadioPanel::onEditDone, this);
+              keypadApplet().configureNumeric(_scratch, sizeof(_scratch) - 1, "Frekvens (MHz)", &RepeaterRadioPanel::onEditDone, this);
               _phase = Phase::Editing; if (_host) _host->push(&keypadApplet()); return true;
-      case 2: radioValuePickerApplet().configure(this, RadioField::Bandwidth, "Bandwidth"); _phase = Phase::Editing;
+      case 2: radioValuePickerApplet().configure(this, RadioField::Bandwidth, "Båndbredde"); _phase = Phase::Editing;
               if (_host) _host->push(&radioValuePickerApplet()); return true;
-      case 3: radioValuePickerApplet().configure(this, RadioField::SF, "Spreading factor"); _phase = Phase::Editing;
+      case 3: radioValuePickerApplet().configure(this, RadioField::SF, "Spredningsfaktor"); _phase = Phase::Editing;
               if (_host) _host->push(&radioValuePickerApplet()); return true;
-      case 4: radioValuePickerApplet().configure(this, RadioField::CR, "Coding rate"); _phase = Phase::Editing;
+      case 4: radioValuePickerApplet().configure(this, RadioField::CR, "Kodningsrate"); _phase = Phase::Editing;
               if (_host) _host->push(&radioValuePickerApplet()); return true;
       case 5: _editField = 5; _scratch[0] = 0;
               keypadApplet().configureNumeric(_scratch, sizeof(_scratch) - 1, "TX power (dBm)", &RepeaterRadioPanel::onEditDone, this);
@@ -194,7 +194,7 @@ bool RepeaterRadioPanel::onInput(InputEvent ev) {
   }
 
   if (ev == InputEvent::Back && anyDirty()) {
-    _confirm.configure("Discard changes?"); _phase = Phase::Confirm; return true;
+    _confirm.configure("Kassér ændringer?"); _phase = Phase::Confirm; return true;
   }
   return false;   // clean Back bubbles
 }

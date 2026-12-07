@@ -13,7 +13,7 @@ namespace mishmesh {
 
 class MessageThreadApplet : public Applet {
 public:
-  MessageThreadApplet() : Applet("Thread") {}
+  MessageThreadApplet() : Applet("Tråd") {}
   void setTarget(const ConvoKey& k, const char* fallbackName = nullptr);
   void composeOnOpen() { _composeOnOpen = true; }   // one-shot: open focused on the Write button
   void onStart(AppletContext&) override;
@@ -116,10 +116,10 @@ private:
     int count() const override { return 1 + (canResend ? 1 : 0) + 1 + (hasPath ? 1 : 0); }
     const char* label(int i) const override {
       switch (actionAt(i)) {
-        case Reply:  return "Reply";
-        case Resend: return "Resend";
-        case Delete: return "Delete";
-        default:     return repeats ? "Heard Repeats" : "View Path";
+        case Reply:  return "Svar";
+        case Resend: return "Gensend";
+        case Delete: return "Slet";
+        default:     return repeats ? "Hørte gentagelser" : "Vis rute";
       }
     }
   } _msgMenu;

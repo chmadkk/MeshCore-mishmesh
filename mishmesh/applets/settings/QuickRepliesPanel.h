@@ -14,7 +14,7 @@ class AppletHost;
 // app detail screen edit one instance. Source of truth: quickReplyStore().
 class QuickRepliesPanel : public SettingsPanel {
 public:
-  const char* title() const override { return "Quick replies"; }
+  const char* title() const override { return "Hurtigsvar"; }
   void begin(AppletContext& ctx) override;
   void onShow() override;
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;
@@ -31,7 +31,7 @@ private:
     int count() const override { return quickReplyStore().count() + (canAdd() ? 1 : 0); }
     bool isAddRow(int i) const { return i == quickReplyStore().count(); }
     const char* label(int i) const override {
-      return isAddRow(i) ? "Add reply..." : quickReplyStore().text(i);
+      return isAddRow(i) ? "Tilføj svar..." : quickReplyStore().text(i);
     }
     uint16_t icon(int i) const override;   // Plus on the add row only
   } _model;

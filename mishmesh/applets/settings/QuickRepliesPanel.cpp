@@ -99,14 +99,14 @@ bool QuickRepliesPanel::onInput(InputEvent ev) {
         _editIdx = _itemIdx;
         strncpy(_editBuf, quickReplyStore().text(_itemIdx), QuickReplyStore::MAX_LEN);
         _editBuf[QuickReplyStore::MAX_LEN] = 0;
-        keypadApplet().configure(_editBuf, QuickReplyStore::MAX_LEN, "Reply", &onEditDone, this);
+        keypadApplet().configure(_editBuf, QuickReplyStore::MAX_LEN, "Svar", &onEditDone, this);
         if (_host) _host->push(&keypadApplet());
       } else if (a == 1) {                // Move
         _list.setSelected(_itemIdx);
         _moveOrig = _itemIdx;
         _moving = true;
       } else {                            // Delete
-        _confirm.configure("Delete this reply?");
+        _confirm.configure("Slet dette svar?");
         _confirming = true;
       }
       return true;
@@ -122,11 +122,11 @@ bool QuickRepliesPanel::onInput(InputEvent ev) {
     if (_model.isAddRow(i)) {             // Add reply...
       _editIdx = -1;
       _editBuf[0] = 0;
-      keypadApplet().configure(_editBuf, QuickReplyStore::MAX_LEN, "Reply", &onEditDone, this);
+      keypadApplet().configure(_editBuf, QuickReplyStore::MAX_LEN, "Svar", &onEditDone, this);
       if (_host) _host->push(&keypadApplet());
     } else {                              // open action menu for this reply
       _itemIdx = i;
-      static const char* const ACTION_LABELS[] = {"Edit", "Move", "Delete"};
+      static const char* const ACTION_LABELS[] = {"Rediger", "Flyt", "Slet"};
       _actionModel.set(ACTION_LABELS, 3);
       _actions.setModel(&_actionModel);
       _actions.setRowHeight(14);

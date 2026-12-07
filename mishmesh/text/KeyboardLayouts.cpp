@@ -12,6 +12,10 @@ namespace mishmesh {
 #define P ".,?!"   // shared punctuation cell (index 0)
 
 static const KbdLayout LAYOUTS[] = {
+  { "DA", "Dansk",
+    { P, "abcæå","def","ghi","jkl","mnoø","pqrs","tuv","wxyz" },
+    { P, "ABCÆÅ","DEF","GHI","JKL","MNOØ","PQRS","TUV","WXYZ" } },
+
   { "EN", "English",
     { P, "abc","def","ghi","jkl","mno","pqrs","tuv","wxyz" },
     { P, "ABC","DEF","GHI","JKL","MNO","PQRS","TUV","WXYZ" } },

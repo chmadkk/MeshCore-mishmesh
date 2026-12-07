@@ -15,7 +15,7 @@ namespace mishmesh {
 const char* RepeaterRegionsApplet::Model::label(int i) const {
   if (i < p->_count) return p->_reg[i].name;
   int a = i - p->_count;
-  return a == 0 ? "Add region" : a == 1 ? "Delete region" : "Save";
+  return a == 0 ? "Tilføj region" : a == 1 ? "Slet region" : "Gem";
 }
 
 void RepeaterRegionsApplet::setTarget(const uint8_t* pubKey, const char* name) {
@@ -97,7 +97,7 @@ int RepeaterRegionsApplet::onRender(Canvas& c) {
             else { copyStr(_status, sizeof(_status), r); _op = Op::None; _phase = Phase::List; }
             break;
           case Op::Save:
-            if (_host) _host->postToast(okReply ? "Saved" : "Save failed");
+            if (_host) _host->postToast(okReply ? "Gemt" : "Kunne ikke gemme");
             _op = Op::None; _phase = Phase::List; break;
           default: _op = Op::None; _phase = Phase::List; break;
         }
@@ -108,13 +108,13 @@ int RepeaterRegionsApplet::onRender(Canvas& c) {
     }
   }
 
-  int bh = drawTopBar(c, _bar, _name[0] ? _name : "Regions", _app, w);
+  int bh = drawTopBar(c, _bar, _name[0] ? _name : "Regioner", _app, w);
   int top = bh + 1, bottom = h - caph - 1;
   if (_phase == Phase::Loading) {
-    c.drawTextCentered(fontBody(), 0, top, w, bottom - top, "Loading...", DisplayDriver::LIGHT);
+    c.drawTextCentered(fontBody(), 0, top, w, bottom - top, "Indlæser...", DisplayDriver::LIGHT);
   } else {
     _menu.draw(c, 0, top, w, bottom - top);
-    const char* status = _phase == Phase::Busy ? "Working..." : _status;
+    const char* status = _phase == Phase::Busy ? "Arbejder..." : _status;
     c.drawText(cap, 2, bottom, status, DisplayDriver::LIGHT, TextAlign::Left);
   }
 
@@ -138,7 +138,7 @@ bool RepeaterRegionsApplet::onInput(InputEvent ev) {
       _kpDelete = (a == 1);
       _scratch[0] = 0;
       _phase = Phase::Editing;
-      keypadApplet().configure(_scratch, NAME_CAP - 1, _kpDelete ? "Delete region" : "Region name",
+      keypadApplet().configure(_scratch, NAME_CAP - 1, _kpDelete ? "Slet region" : "Regionsnavn",
                                &RepeaterRegionsApplet::onKeypadDone, this);
       if (_host) _host->push(&keypadApplet());
     }

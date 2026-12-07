@@ -14,7 +14,7 @@ class Canvas;
 // service call + toast and returns true to pop this screen).
 class JoinPrivateApplet : public Applet, public ListModel {
 public:
-  JoinPrivateApplet() : Applet("Join private") {}
+  JoinPrivateApplet() : Applet("Deltag privat") {}
   void configure(char* nameBuf, uint16_t nameCap, char* keyBuf, uint16_t keyCap,
                  bool (*keyValid)(const char*), bool (*submit)(void*), void* ctx) {
     _name = nameBuf; _nameCap = nameCap; _key = keyBuf; _keyCap = keyCap;

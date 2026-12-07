@@ -7,7 +7,7 @@ namespace mishmesh {
 static const char* INFO =
   "1 byte is safest. 2/3 need fw 1.14+ repeaters.";
 
-PathHashApplet::PathHashApplet() : Applet("Path hash size") {}
+PathHashApplet::PathHashApplet() : Applet("Rutehashlængde") {}
 
 const char* PathHashApplet::label(int i) const {
   switch (i) {
@@ -38,7 +38,7 @@ void PathHashApplet::InfoHeader::draw(Canvas& c, int x, int y, int w, int h) {
 int PathHashApplet::onRender(Canvas& c) {
   int w = c.width(), h = c.height();
   const int barH = c.fontHeight(fontBody()) + 3;
-  _bar.setTitle("Path hash size");
+  _bar.setTitle("Rutehashlængde");
   _bar.setBattery(_app ? _app->batteryMillivolts() : 0);
   _bar.draw(c, 0, 0, w, barH);
 

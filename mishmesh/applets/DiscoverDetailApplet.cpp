@@ -10,11 +10,11 @@
 namespace mishmesh {
 
 static const char* ACTION_LABELS[DiscoverDetailApplet::ACTION_COUNT] = {
-  "Add to contacts", "View details",
+  "Tilføj kontakt", "Vis detaljer",
 };
 
 DiscoverDetailApplet::DiscoverDetailApplet()
-    : Applet("Discovery"), _host(nullptr), _svc(nullptr), _app(nullptr), _type(0),
+    : Applet("Søgning"), _host(nullptr), _svc(nullptr), _app(nullptr), _type(0),
       _hasPath(false), _hops(0), _lastAdvert(0), _hasLoc(false), _gpsLat(0), _gpsLon(0),
       _distKm(-1), _viewing(false) {
   _pubkey[0] = 0; _name[0] = 0; _displayName[0] = 0; _infoLine[0] = 0;
@@ -55,10 +55,10 @@ void DiscoverDetailApplet::buildInfo() {
 
   _details.clear();
   _details.addf("Type: %s", contactTypeName(_type));
-  if (_distKm >= 0) _details.addf("Distance: %.2f km", (double)_distKm);
-  if (age[0])       _details.addf("Last heard: %s ago", age);
+  if (_distKm >= 0) _details.addf("Afstand: %.2f km", (double)_distKm);
+  if (age[0])       _details.addf("Sidst hørt: %s siden", age);
   if (_hasLoc)      _details.addf("GPS: %.5f, %.5f", _gpsLat / 1e6, _gpsLon / 1e6);
-  _details.addLine("Public key:");
+  _details.addLine("Offentlig nøgle:");
   for (int r = 0; r < PUBKEY_LEN; r += 8) {
     char hex[20];
     for (int j = 0; j < 8; j++) snprintf(hex + j * 2, 3, "%02X", _fullKey[r + j]);
@@ -103,11 +103,11 @@ bool DiscoverDetailApplet::onInput(InputEvent ev) {
     if (_svc->addDiscovered(_pubkey)) {
       // Hand off to the new contact's detail page in place of this one, so Back still
       // returns to the Discover list rather than to this (now-stale) discovery screen.
-      if (_host) _host->postToast("Added to contacts");
+      if (_host) _host->postToast("Kontakt tilføjet");
       contactDetailApplet().setTarget(_pubkey);
       if (_host) _host->replace(&contactDetailApplet());
     } else if (_host) {
-      _host->postToast("Couldn't add contact");
+      _host->postToast("Kunne ikke tilføje");
       _host->pop();
     }
     return true;

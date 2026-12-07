@@ -7,7 +7,7 @@
 
 namespace mishmesh {
 
-RadioPresetPickerApplet::RadioPresetPickerApplet() : Applet("Preset") {}
+RadioPresetPickerApplet::RadioPresetPickerApplet() : Applet("Profil") {}
 
 int RadioPresetPickerApplet::count() const { return PRESET_COUNT; }
 
@@ -44,7 +44,7 @@ void RadioPresetPickerApplet::onStart(AppletContext& ctx) {
 
 int RadioPresetPickerApplet::onRender(Canvas& c) {
   int w = c.width(), h = c.height();
-  int barH = drawTopBar(c, _bar, "Presets", _app, w);   // title + battery
+  int barH = drawTopBar(c, _bar, "Profiler", _app, w);   // title + battery
   _list.draw(c, 0, barH + 1, w, h - barH - 1);
   return _list.needsAnimation() ? ListMenu::TICK_MS : 500;
 }

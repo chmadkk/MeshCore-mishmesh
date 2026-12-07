@@ -52,7 +52,7 @@ QuickActionPickerPanel& quickActionPicker() {
 // --- HomeSettingsPanel ---
 
 const char* HomeSettingsPanel::Model::label(int i) const {
-  static const char* const LABELS[ROW_COUNT] = { "Left shortcut", "Right shortcut" };
+  static const char* const LABELS[ROW_COUNT] = { "Venstre genvej", "Højre genvej" };
   return (i >= 0 && i < ROW_COUNT) ? LABELS[i] : "";
 }
 

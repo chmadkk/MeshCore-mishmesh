@@ -14,7 +14,7 @@ class RepeaterAclApplet : public Applet {
 public:
   enum class Phase : uint8_t { Loading, List, Level, Picking, Busy };
 
-  RepeaterAclApplet() : Applet("Access") {}
+  RepeaterAclApplet() : Applet("Adgang") {}
   void  setTarget(const uint8_t* pubKey, const char* name);
   void  onStart(AppletContext& ctx) override;
   void  onForeground() override;

@@ -10,7 +10,7 @@ namespace mishmesh {
 // later-phase rows toast "Coming soon". Host-safe.
 class RepeaterSettingsApplet : public Applet {
 public:
-  RepeaterSettingsApplet() : Applet("Settings") {}
+  RepeaterSettingsApplet() : Applet("Indstillinger") {}
   void setTarget(const uint8_t* pubKey, const char* name);
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

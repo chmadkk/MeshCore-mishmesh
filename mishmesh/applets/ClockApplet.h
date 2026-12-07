@@ -15,7 +15,7 @@ namespace mishmesh {
 // timeSettings() panel, same as the other tabbed applets.
 class ClockApplet : public Applet {
 public:
-  ClockApplet() : Applet("Clock") {}
+  ClockApplet() : Applet("Ur") {}
 
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;
@@ -75,7 +75,7 @@ private:
     AppServices* app = nullptr;
     enum Row : int { Time, Enabled };
     int count() const override { return 2; }
-    const char* label(int i) const override { return i == Time ? "Time" : "Enabled"; }
+    const char* label(int i) const override { return i == Time ? "Tid" : "Aktiv"; }
     const char* value(int i) const override;
     bool isToggle(int i) const override { return i == Enabled; }
     bool toggleState(int) const override { return clockService().alarmEnabled(); }

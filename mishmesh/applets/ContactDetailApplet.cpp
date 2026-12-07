@@ -20,8 +20,8 @@ static const uint32_t TELEM_TIMEOUT_MS = 12000;
 
 // Favourite's label is dynamic (see label()); this slot is a placeholder.
 static const char* ACTION_LABELS[ContactDetailApplet::ACTION_KINDS] = {
-  "View details", "", "Telemetry", "Ping (0 hop)", "Reset path", "Clear conversation", "Delete contact",
-  "Send message", "Rename", "Permissions", "Set path", "Manage",
+  "Vis detaljer", "", "Telemetri", "Ping (0 hop)", "Nulstil rute", "Ryd samtale", "Slet kontakt",
+  "Send besked", "Omdøb", "Rettigheder", "Angiv rute", "Administrer",
 };
 
 static const char* typeName(uint8_t t) { return contactTypeName(t); }
@@ -38,7 +38,7 @@ static int hexNibble(char ch) {
 static void hashSizeLabel(int v, char* out, uint16_t cap) {
   int maxHops = PATH_MAX_BYTES / v;
   if (maxHops > 63) maxHops = 63;
-  snprintf(out, cap, "%d-byte (%d hops)", v, maxHops);
+  snprintf(out, cap, "%d-byte (%d hop)", v, maxHops);
 }
 
 // Count comma/space separated tokens (no validation) for the field summary.
@@ -61,7 +61,7 @@ static void pathSummary(const char* buf, char* out, uint16_t cap) {
 }
 
 ContactDetailApplet::ContactDetailApplet()
-    : Applet("Contact"), _host(nullptr), _svc(nullptr), _app(nullptr), _type(0),
+    : Applet("Kontakt"), _host(nullptr), _svc(nullptr), _app(nullptr), _type(0),
       _hasPath(false), _hops(0), _favourite(false), _lastAdvert(0),
       _hasLoc(false), _gpsLat(0), _gpsLon(0), _distKm(-1), _actionCount(0),
       _confirming(false), _viewing(false), _pinging(false), _pingDone(false),
@@ -72,7 +72,7 @@ ContactDetailApplet::ContactDetailApplet()
 
 const char* ContactDetailApplet::label(int i) const {
   if (i < 0 || i >= _actionCount) return "";
-  if (_actions[i] == Favourite) return _favourite ? "Remove from favorites" : "Add to favorites";
+  if (_actions[i] == Favourite) return _favourite ? "Fjern fra favoritter" : "Føj til favoritter";
   return ACTION_LABELS[_actions[i]];
 }
 
@@ -156,13 +156,13 @@ bool ContactDetailApplet::submitSetPath(void* ctx) {
   if (!a->_svc) return true;
   uint8_t path[PATH_MAX_BYTES];
   int hops = ContactDetailApplet::parseHexPath(a->_pathBuf, (uint8_t)a->_hashSize, path, PATH_MAX_BYTES);
-  if (hops < 0) { if (a->_host) a->_host->postToast("Invalid path"); return false; }
+  if (hops < 0) { if (a->_host) a->_host->postToast("Ugyldig rute"); return false; }
   uint8_t encoded = (uint8_t)(((a->_hashSize - 1) << 6) | (hops & 63));
   if (a->_svc->setPath(a->_pubkey, path, encoded)) {
-    if (a->_host) a->_host->postToast(hops ? "Path saved" : "Path cleared");
+    if (a->_host) a->_host->postToast(hops ? "Rute gemt" : "Rute ryddet");
     return true;
   }
-  if (a->_host) a->_host->postToast("Failed");
+  if (a->_host) a->_host->postToast("Fejl");
   return false;
 }
 
@@ -221,12 +221,12 @@ void ContactDetailApplet::buildInfo() {
   // The view-details panel.
   _details.clear();
   _details.addf("Type: %s", typeName(_type));
-  if (_hasPath) _details.addf("Path: Direct (%u hop)", _hops);
-  else          _details.addLine("Path: Flood");
-  if (_distKm >= 0) _details.addf("Distance: %.2f km", (double)_distKm);
-  if (age[0])       _details.addf("Last heard: %s ago", age);
+  if (_hasPath) _details.addf("Rute: Direkte (%u hop)", _hops);
+  else          _details.addLine("Rute: Flood");
+  if (_distKm >= 0) _details.addf("Afstand: %.2f km", (double)_distKm);
+  if (age[0])       _details.addf("Sidst hørt: %s siden", age);
   if (_hasLoc)      _details.addf("GPS: %.5f, %.5f", _gpsLat / 1e6, _gpsLon / 1e6);
-  _details.addLine("Public key:");
+  _details.addLine("Offentlig nøgle:");
   for (int r = 0; r < PUBKEY_LEN; r += 8) {     // 8 bytes / 16 hex chars per line
     char hex[20];
     for (int j = 0; j < 8; j++) snprintf(hex + j * 2, 3, "%02X", _fullKey[r + j]);
@@ -302,11 +302,11 @@ bool ContactDetailApplet::onInput(InputEvent ev) {
       ConfirmResult r = _confirm.result();
       if (r != ConfirmResult::None) {
         if (r == ConfirmResult::Confirmed && _svc) {
-          if (_pendingAction == ClearConvo) { _svc->clearConversation(_pubkey); if (_host) _host->postToast("Cleared"); }
+          if (_pendingAction == ClearConvo) { _svc->clearConversation(_pubkey); if (_host) _host->postToast("Ryddet"); }
           else if (_pendingAction == Delete) {
             _svc->deleteContact(_pubkey);
             _confirming = false; _pendingAction = -1;
-            if (_host) { _host->postToast("Contact deleted"); _host->pop(); }
+            if (_host) { _host->postToast("Kontakt slettet"); _host->pop(); }
             return true;
           }
         }
@@ -361,7 +361,7 @@ bool ContactDetailApplet::onInput(InputEvent ev) {
       case Rename:
         strncpy(_renameBuf, _name, sizeof(_renameBuf) - 1);   // seed with the current name
         _renameBuf[sizeof(_renameBuf) - 1] = 0;
-        keypadApplet().configure(_renameBuf, sizeof(_renameBuf) - 1, "Rename",
+        keypadApplet().configure(_renameBuf, sizeof(_renameBuf) - 1, "Omdøb",
                                  &ContactDetailApplet::onRenameDone, this);
         if (_host) _host->push(&keypadApplet());
         return true;
@@ -370,7 +370,7 @@ bool ContactDetailApplet::onInput(InputEvent ev) {
         if (_svc->setFavourite(_pubkey, !_favourite)) {
           _favourite = !_favourite;
           _card.setFavourite(_favourite);     // label + star update on next render
-          if (_host) _host->postToast(_favourite ? "Added to favorites" : "Removed from favorites");
+          if (_host) _host->postToast(_favourite ? "Føjet til favoritter" : "Fjernet fra favoritter");
         }
         return true;
       case Telemetry:
@@ -394,14 +394,14 @@ bool ContactDetailApplet::onInput(InputEvent ev) {
       case SetPath:
         openSetPath();
         return true;
-      case ResetPath: _svc->resetPath(_pubkey); if (_host) _host->postToast("Path reset"); return true;
+      case ResetPath: _svc->resetPath(_pubkey); if (_host) _host->postToast("Rute nulstillet"); return true;
       case ClearConvo:
         _pendingAction = ClearConvo;
-        _confirm.configure("Clear conversation?");
+        _confirm.configure("Ryd samtalen?");
         _confirming = true; return true;
       case Delete:
         _pendingAction = Delete;
-        _confirm.configure("Delete this contact?");
+        _confirm.configure("Slet kontakten?");
         _confirming = true; return true;
     }
   }

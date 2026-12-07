@@ -17,7 +17,7 @@ class AppletHost;
 // quickReplyStore().
 class MessagesSettingsPanel : public SettingsPanel {
 public:
-  const char* title() const override { return "Messages"; }
+  const char* title() const override { return "Beskeder"; }
   void begin(AppletContext& ctx) override;
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;
   bool onInput(InputEvent ev) override;

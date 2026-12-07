@@ -56,7 +56,7 @@ int AboutApplet::onRender(Canvas& c) {
     const int lh = r.fontHeight(f) + 1;
 
     int y = 2 + MISHMESH_LOGO_H + 3;
-    y = r.drawTextWrapped(f, 0, y, rw, "Support development", DisplayDriver::LIGHT) + 2;
+    y = r.drawTextWrapped(f, 0, y, rw, "Støt udviklingen", DisplayDriver::LIGHT) + 2;
     r.drawText(f, 0, y, "ko-fi.com/", DisplayDriver::LIGHT); y += lh;
     r.drawText(f, 0, y, "burak_can", DisplayDriver::LIGHT);
 
@@ -78,7 +78,7 @@ AboutApplet& aboutApplet() {
   return a;
 }
 
-MISHMESH_REGISTER_APPLET_ICON(&aboutApplet(), Placement::AppMenu, "About", 10,
+MISHMESH_REGISTER_APPLET_ICON(&aboutApplet(), Placement::AppMenu, "Om", 10,
                               (uint16_t)Icon::Coffee);   // coffee cup = support
 
 }  // namespace mishmesh

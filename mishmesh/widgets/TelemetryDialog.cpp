@@ -6,12 +6,12 @@
 
 namespace mishmesh {
 
-void TelemetryDialog::setWaiting() { _text.clear(); _text.addLine("Requesting..."); }
-void TelemetryDialog::setTimeout() { _text.clear(); _text.addLine("No response"); }
+void TelemetryDialog::setWaiting() { _text.clear(); _text.addLine("Henter..."); }
+void TelemetryDialog::setTimeout() { _text.clear(); _text.addLine("Intet svar"); }
 
 void TelemetryDialog::setResult(const TelemetryView& v) {
   _text.clear();
-  if (v.count == 0) { _text.addLine("No fields"); return; }
+  if (v.count == 0) { _text.addLine("Ingen felter"); return; }
   char val[24];
   for (int i = 0; i < v.count; i++) {
     const TelemetryField& f = v.fields[i];

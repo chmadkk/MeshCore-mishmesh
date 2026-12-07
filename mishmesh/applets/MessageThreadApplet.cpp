@@ -76,16 +76,16 @@ static int wrapText(Canvas& c, int x, int y, int maxW, const char* text,
 // Builds the metadata string shown below an outbound bubble.
 void MessageThreadApplet::statusLabel(const MessageView& m, char* buf, int cap) {
   if (m.isChannel) {
-    if (m.heardCount) snprintf(buf, cap, "Heard %u", (unsigned)m.heardCount);
-    else              snprintf(buf, cap, "Sent");
+    if (m.heardCount) snprintf(buf, cap, "Hørt %u", (unsigned)m.heardCount);
+    else              snprintf(buf, cap, "Sendt");
   } else if (m.status == ST_DELIVERED) {
-    snprintf(buf, cap, "Delivered %.1fs", m.tripTimeMs / 1000.0);
+    snprintf(buf, cap, "Leveret %.1fs", m.tripTimeMs / 1000.0);
   } else if (m.status == ST_FAILED) {
-    snprintf(buf, cap, "Failed");
+    snprintf(buf, cap, "Fejl");
   } else if (m.retryAttempt > 0) {
     snprintf(buf, cap, "Retrying %u/%u", (unsigned)m.retryAttempt, (unsigned)RetryEngine::MAX_RETRIES);
   } else {
-    snprintf(buf, cap, "Sent");
+    snprintf(buf, cap, "Sendt");
   }
 }
 
@@ -130,7 +130,7 @@ void MessageThreadApplet::onStart(AppletContext& ctx) {
   snprintf(_titleBuf, sizeof(_titleBuf), "%s", resolveTitle());
   _tabs.clear();
   _tabs.addTab(_titleBuf, (uint16_t)(_key.type == 1 ? Icon::Users : Icon::User));
-  _tabs.addTab("Settings", (uint16_t)Icon::Settings);
+  _tabs.addTab("Indstillinger", (uint16_t)Icon::Settings);
   _tabs.setSelected(0);
   _chatMenu.setTarget(_key);
   _chatMenu.reset();
@@ -313,10 +313,10 @@ void MessageThreadApplet::drawActionBar(Canvas& bar) {
   const int MX = 2, MY = 1, GAP = 2;             // outer margin + inter-button gap
   int bw = bar.width() - 2 * MX;
   int bh = (BTN_H - 2 * MY - GAP) / 2;
-  _btn.set("Write a message", (uint16_t)Icon::Feather);
+  _btn.set("Skriv en besked", (uint16_t)Icon::Feather);
   _btn.setFocused(_barRow == 0);
   _btn.draw(bar, MX, MY, bw, bh);
-  _btn.set("Quick replies", (uint16_t)Icon::Zap);
+  _btn.set("Hurtigsvar", (uint16_t)Icon::Zap);
   _btn.setFocused(_barRow == 1);
   _btn.draw(bar, MX, MY + bh + GAP, bw, bh);
 }
@@ -374,7 +374,7 @@ int MessageThreadApplet::onRender(Canvas& c) {
     int barTop = body.height() - BTN_H; if (barTop < 0) barTop = 0;
     int hintY = (barTop - body.fontHeight(fontBody())) / 2; if (hintY < 0) hintY = 0;
     body.drawText(fontBody(), body.width() / 2, hintY,
-                  "No messages", DisplayDriver::LIGHT, TextAlign::Center);
+                  "Ingen beskeder", DisplayDriver::LIGHT, TextAlign::Center);
     Canvas barC = body.region(0, barTop, body.width(), BTN_H);
     drawActionBar(barC);
     // Quick replies open from the empty-thread action bar, so the modal must
@@ -528,7 +528,7 @@ bool MessageThreadApplet::onInput(InputEvent ev) {
           if (_svc && _svc->getMessage(_key, _focus, m) && m.text) {
             snprintf(body, sizeof(body), "%s", m.text);
             bool ok = body[0] && _svc->sendText(_key, body);
-            if (_host) _host->postToast(ok ? "Resending" : "Resend failed");
+            if (_host) _host->postToast(ok ? "Gensender" : "Gensendelse fejlede");
           }
           break;
         }
@@ -672,7 +672,7 @@ void MessageThreadApplet::openQuickReplies() {
   _qrModel = QuickReplyModel{};
   _menu.setModel(&_qrModel);
   _menu.setRowHeight(14);
-  _menu.setEmptyText("No quick replies\nAdd in Settings");
+  _menu.setEmptyText("Ingen hurtigsvar\nTilføj i Indstillinger");
   _menu.resetSelection();
   _qrOpen = true;
 }
@@ -681,7 +681,7 @@ void MessageThreadApplet::startCompose(const char* seed) {
   if (seed && seed[0]) { strncpy(_composeBuf, seed, KeypadApplet::KP_MAX);
                          _composeBuf[KeypadApplet::KP_MAX] = 0; }
   else _composeBuf[0] = 0;
-  keypadApplet().configure(_composeBuf, KeypadApplet::KP_MAX, "Message",
+  keypadApplet().configure(_composeBuf, KeypadApplet::KP_MAX, "Besked",
                            &MessageThreadApplet::onComposeDone, this);
   if (_host) _host->push(&keypadApplet());
 }
@@ -690,7 +690,7 @@ void MessageThreadApplet::onComposeDone(void* ctx, const char* text) {
   auto* self = static_cast<MessageThreadApplet*>(ctx);
   if (!text || !text[0] || !self->_svc) return;          // empty -> send nothing
   if (!self->_svc->sendText(self->_key, text)) {
-    if (self->_host) self->_host->postToast("Send failed");
+    if (self->_host) self->_host->postToast("Kunne ikke sende");
   }
 }
 

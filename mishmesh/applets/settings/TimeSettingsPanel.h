@@ -26,7 +26,7 @@ public:
     const char* value(int i) const override;
   };
 
-  const char* title() const override { return "Time & date"; }
+  const char* title() const override { return "Tid og dato"; }
   void begin(AppletContext& ctx) override;
   void onShow() override;
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;

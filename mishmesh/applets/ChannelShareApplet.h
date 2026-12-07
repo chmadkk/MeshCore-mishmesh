@@ -13,7 +13,7 @@ namespace mishmesh {
 // hand). Back pops. Launch-only singleton - no menu registration.
 class ChannelShareApplet : public Applet {
 public:
-  ChannelShareApplet() : Applet("Share channel") {}
+  ChannelShareApplet() : Applet("Del kanal") {}
   void setTarget(const ConvoKey& key, const char* name);
   void onStart(AppletContext& ctx) override;
   int  onRender(Canvas& c) override;

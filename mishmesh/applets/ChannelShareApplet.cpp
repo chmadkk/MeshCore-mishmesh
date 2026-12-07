@@ -64,7 +64,7 @@ int ChannelShareApplet::onRender(Canvas& c) {
   const bool hasRight = rightX < w && rightY < h;
 
   if (!_keyHex[0]) {
-    c.drawText(fontBody(), side / 2, side / 2 - 4, "No key",
+    c.drawText(fontBody(), side / 2, side / 2 - 4, "Ingen nøgle",
                DisplayDriver::LIGHT, TextAlign::Center);
   } else if (_showKey) {
     c.drawTextWrapped(fontBody(), 1, 2, side - 2, _keyHex, DisplayDriver::LIGHT);
@@ -81,7 +81,7 @@ int ChannelShareApplet::onRender(Canvas& c) {
     if (_name[0])
       ry = right.drawTextWrapped(fontBody(), 1, ry, right.width() - 2, _name,
                                  DisplayDriver::LIGHT) + 4;
-    const char* hint = _showKey ? "Center to show QR" : "Center to show key";
+    const char* hint = _showKey ? "Midterknap viser QR" : "Midterknap viser nøgle";
     right.drawTextWrapped(fontCaption(), 1, ry, right.width() - 2, hint,
                           DisplayDriver::LIGHT);
   }

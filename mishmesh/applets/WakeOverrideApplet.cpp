@@ -5,7 +5,7 @@
 
 namespace mishmesh {
 
-WakeOverrideApplet::WakeOverrideApplet() : Applet("Screen wake") {}
+WakeOverrideApplet::WakeOverrideApplet() : Applet("Væk skærm") {}
 
 void WakeOverrideApplet::setTarget(const ConvoKey& key, const char* name) {
   _key = key;
@@ -14,9 +14,9 @@ void WakeOverrideApplet::setTarget(const ConvoKey& key, const char* name) {
 
 const char* WakeOverrideApplet::label(int i) const {
   switch (i) {
-    case 0:  return "Default";
-    case 1:  return "On";
-    case 2:  return "Off";
+    case 0:  return "Standard";
+    case 1:  return "Til";
+    case 2:  return "Fra";
     default: return "";
   }
 }

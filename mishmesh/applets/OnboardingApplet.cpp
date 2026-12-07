@@ -35,13 +35,13 @@ void OnboardingApplet::buildSteps(bool gps) {
 
 const char* OnboardingApplet::stepTitle() const {
   switch (cur()) {
-    case Welcome: return "Welcome";
-    case Name:    return "Device name";
-    case Region:  return "Radio region";
+    case Welcome: return "Velkommen";
+    case Name:    return "Enhedsnavn";
+    case Region:  return "Radioregion";
     case Gps:     return "GPS";
-    case Time:    return "Time";
-    case Done:    return "All set";
-    default:      return "Setup";
+    case Time:    return "Tid";
+    case Done:    return "Alt er klart";
+    default:      return "Opsætning";
   }
 }
 
@@ -88,7 +88,7 @@ void OnboardingApplet::activate(int row) {
   switch (cur()) {
     case Name:
       if (row == 0) {
-        keypadApplet().configure(_name, sizeof(_name) - 1, "Device name", &OnboardingApplet::onNameDone, this);
+        keypadApplet().configure(_name, sizeof(_name) - 1, "Enhedsnavn", &OnboardingApplet::onNameDone, this);
         if (_host) _host->push(&keypadApplet());
       } else advance();
       break;
@@ -168,14 +168,14 @@ int OnboardingApplet::count() const {
 
 const char* OnboardingApplet::label(int i) const {
   switch (cur()) {
-    case Name:   return i == 0 ? "Name" : "Next";
+    case Name:   return i == 0 ? "Navn" : "Næste";
     case Region: return (i >= 0 && i < PRESET_COUNT) ? PRESETS[i].name : "";
-    case Gps:    return i == 0 ? "Enable GPS" : "Next";
+    case Gps:    return i == 0 ? "Aktivér GPS" : "Næste";
     case Time:
-      if (i == 0) return "Time zone";
-      if (i == 1) return "Auto-sync";
-      if (!_autoSync && i == 2) return "Set clock...";
-      return "Next";
+      if (i == 0) return "Tidszone";
+      if (i == 1) return "Synkroniser aut.";
+      if (!_autoSync && i == 2) return "Indstil ur...";
+      return "Næste";
     default: return "";
   }
 }
@@ -237,17 +237,17 @@ void OnboardingApplet::drawWelcome(Canvas& c, int x, int y, int w, int h) {
 
   // hold the button back until the logos land, so the first frame matches the splash
   if (!_logoSettling)
-    drawCenterButton(c, x, y + h - (c.fontHeight(fontBody()) + 5), w, "Get started");
+    drawCenterButton(c, x, y + h - (c.fontHeight(fontBody()) + 5), w, "Kom i gang");
 }
 
 void OnboardingApplet::drawDone(Canvas& c, int x, int y, int w, int h) {
-  c.drawTextEllipsized(fontSubtitle(), x + w / 2, y + 2, w - 6, "You're all set",
+  c.drawTextEllipsized(fontSubtitle(), x + w / 2, y + 2, w - 6, "Du er klar",
                        DisplayDriver::LIGHT, TextAlign::Center);
   char line[40];
   const char* region = (_region >= 0 && _region < PRESET_COUNT) ? PRESETS[_region].name : "?";
   snprintf(line, sizeof(line), "%s / %s", _name[0] ? _name : "(unset)", region);
   c.drawTextEllipsized(fontBody(), x + w / 2, y + 20, w - 6, line, DisplayDriver::LIGHT, TextAlign::Center);
-  drawCenterButton(c, x, y + h - (c.fontHeight(fontBody()) + 5), w, "Finish");
+  drawCenterButton(c, x, y + h - (c.fontHeight(fontBody()) + 5), w, "Afslut");
 }
 
 int OnboardingApplet::onRender(Canvas& c) {

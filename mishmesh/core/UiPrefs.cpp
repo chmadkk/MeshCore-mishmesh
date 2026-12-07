@@ -6,7 +6,7 @@
 namespace mishmesh {
 
 static const char* const QA_KEY[2] = { "qa_l", "qa_r" };
-static const char* const QA_DEFAULT[2] = { "Contacts", "Messages" };
+static const char* const QA_DEFAULT[2] = { "Kontakter", "Beskeder" };
 
 static int clampCal(int pct) { return pct < 50 ? 50 : pct > 150 ? 150 : pct; }
 
@@ -73,6 +73,14 @@ void UiPrefs::setDarkMode(bool on) {
 
 const char* UiPrefs::quickActionLabel(int slot) const {
   if (slot < 0 || slot > 1) return "";
+  // Accept shortcuts saved by the English firmware.
+  if (strcmp(_qa[slot], "Contacts") == 0) return "Kontakter";
+  if (strcmp(_qa[slot], "Messages") == 0) return "Beskeder";
+  if (strcmp(_qa[slot], "Clock") == 0) return "Ur";
+  if (strcmp(_qa[slot], "Advert") == 0) return "Annoncering";
+  if (strcmp(_qa[slot], "Airtime") == 0) return "Sendetid";
+  if (strcmp(_qa[slot], "Settings") == 0) return "Indstillinger";
+  if (strcmp(_qa[slot], "About") == 0) return "Om";
   return _qa[slot][0] ? _qa[slot] : QA_DEFAULT[slot];
 }
 
@@ -96,7 +104,7 @@ static const AppletRegistration* findMenuApplet(const char* label) {
 const AppletRegistration* UiPrefs::quickAction(int slot) const {
   if (slot < 0 || slot > 1) return nullptr;
   if (_qa[slot][0]) {
-    const AppletRegistration* r = findMenuApplet(_qa[slot]);
+    const AppletRegistration* r = findMenuApplet(quickActionLabel(slot));
     if (r) return r;
   }
   return findMenuApplet(QA_DEFAULT[slot]);

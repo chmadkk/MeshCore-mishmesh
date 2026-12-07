@@ -17,9 +17,9 @@ void SetPathApplet::onStart(AppletContext& ctx) {
 }
 
 const char* SetPathApplet::label(int i) const {
-  if (i == 0) return "Hash size";
-  if (i == 1) return "Path";
-  return "Save";
+  if (i == 0) return "Hashlængde";
+  if (i == 1) return "Rute";
+  return "Gem";
 }
 const char* SetPathApplet::value(int i) const {
   if (i == 0) {
@@ -62,10 +62,10 @@ bool SetPathApplet::onInput(InputEvent ev) {
   if (ev == InputEvent::Select) {
     int sel = _list.selected();
     if (sel == 0) {
-      _stepper.configure("Hash size", _hash ? *_hash : _hsMin, _hsMin, _hsMax, _hsLabel);
+      _stepper.configure("Hashlængde", _hash ? *_hash : _hsMin, _hsMin, _hsMax, _hsLabel);
       _editingHash = true;
     } else if (sel == 1) {
-      keypadApplet().configure(_path, _pathCap - 1, "Path (hex)", nullptr, nullptr);
+      keypadApplet().configure(_path, _pathCap - 1, "Rute (hex)", nullptr, nullptr);
       if (_host) _host->push(&keypadApplet());
     } else {   // Save
       if (_submit && _submit(_ctx)) { if (_host) _host->pop(); }

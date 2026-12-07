@@ -17,7 +17,7 @@ inline uint32_t screenSleepMillis(int idx) {
 
 inline const char* screenSleepLabel(int idx) {
   static const char* const L[SCREEN_SLEEP_COUNT] =
-      { "15s", "30s", "1m", "2m", "5m", "Never" };
+      { "15s", "30s", "1m", "2m", "5m", "Aldrig" };
   return (idx >= 0 && idx < SCREEN_SLEEP_COUNT) ? L[idx] : "30s";
 }
 

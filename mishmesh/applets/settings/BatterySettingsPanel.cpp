@@ -14,20 +14,20 @@ static void calStepLabel(int pct, char* out, uint16_t cap) {
 }
 
 static void modeStepLabel(int idx, char* out, uint16_t cap) {
-  const char* n = idx == 1 ? "Percent" : idx == 2 ? "Voltage" : "Gauge";
+  const char* n = idx == 1 ? "Procent" : idx == 2 ? "Spænding" : "Måler";
   snprintf(out, cap, "%s", n);
 }
 
 const char* BatterySettingsPanel::Model::label(int i) const {
-  return i == Display ? "Display" : i == Calibration ? "Calibration" : "";
+  return i == Display ? "Skærm" : i == Calibration ? "Kalibrering" : "";
 }
 
 const char* BatterySettingsPanel::Model::value(int i) const {
   if (i == Display) {
     switch (uiPrefs().battMode()) {
-      case UiPrefs::BattMode::Percent: return "Percent";
-      case UiPrefs::BattMode::Voltage: return "Voltage";
-      default:                         return "Gauge";
+      case UiPrefs::BattMode::Percent: return "Procent";
+      case UiPrefs::BattMode::Voltage: return "Spænding";
+      default:                         return "Måler";
     }
   }
   if (i == Calibration && app) {
@@ -83,11 +83,11 @@ bool BatterySettingsPanel::onInput(InputEvent ev) {
   if (ev == InputEvent::Select) {
     int i = _list.selected();
     if (i == Model::Display) {
-      _stepper.configure("Display", (int)uiPrefs().battMode(), 0, 2, modeStepLabel);
+      _stepper.configure("Skærm", (int)uiPrefs().battMode(), 0, 2, modeStepLabel);
       _editing = Editing::Display;
     } else if (i == Model::Calibration && _app) {
       _calRestore = _app->batteryCalPercent();
-      _stepper.configure("Calibration", _calRestore, 50, 150, calStepLabel);
+      _stepper.configure("Kalibrering", _calRestore, 50, 150, calStepLabel);
       _editing = Editing::Cal;
     }
     return true;

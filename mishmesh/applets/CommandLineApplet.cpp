@@ -121,7 +121,7 @@ int CommandLineApplet::renderBody(Canvas& c, int x, int y, int w, int h) {
     }
   }
 
-  const char* hint = _pending ? "Waiting reply..." : "Select: command";
+  const char* hint = _pending ? "Afventer svar..." : "Vælg: kommando";
   int bottom = y + h - caph - 1;
   _view.draw(c, x, y, w, bottom - y);
   c.drawText(cap, x + 2, bottom, hint, DisplayDriver::LIGHT, TextAlign::Left);
@@ -135,11 +135,11 @@ bool CommandLineApplet::onInput(InputEvent ev) {
   if (_view.onInput(ev)) return true;        // NavUp/Down scroll the log
   if (ev == InputEvent::Select) {
     if (_pending) {                         // one in-flight request at a time
-      if (_host) _host->postToast("Waiting reply...");
+      if (_host) _host->postToast("Afventer svar...");
       return true;
     }
     _cmdBuf[0] = 0;
-    keypadApplet().configure(_cmdBuf, sizeof(_cmdBuf) - 1, "Command",
+    keypadApplet().configure(_cmdBuf, sizeof(_cmdBuf) - 1, "Kommando",
                              &CommandLineApplet::onCmdDone, this);
     if (_host) _host->push(&keypadApplet());
     return true;

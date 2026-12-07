@@ -14,21 +14,21 @@ using sound::notifyToneName;
 using sound::notifyTypeDefault;
 using sound::SoundId;
 
-SoundPickerApplet::SoundPickerApplet() : Applet("Sound") {}
+SoundPickerApplet::SoundPickerApplet() : Applet("Lyd") {}
 
 void SoundPickerApplet::setGlobal(bool channel, const char* title) {
   _perChat = false; _clock = false; _channel = channel;
-  copyStr(_title, sizeof(_title), title ? title : "Sound");
+  copyStr(_title, sizeof(_title), title ? title : "Lyd");
 }
 
 void SoundPickerApplet::setChat(const ConvoKey& key, const char* title) {
   _perChat = true; _clock = false; _key = key; _channel = (key.type == 1);
-  copyStr(_title, sizeof(_title), title ? title : "Sound");
+  copyStr(_title, sizeof(_title), title ? title : "Lyd");
 }
 
 void SoundPickerApplet::setClock(bool alarm, const char* title) {
   _perChat = false; _clock = true; _channel = alarm;
-  copyStr(_title, sizeof(_title), title ? title : "Sound");
+  copyStr(_title, sizeof(_title), title ? title : "Lyd");
 }
 
 uint8_t SoundPickerApplet::currentByte() const {
@@ -75,8 +75,8 @@ int SoundPickerApplet::rowForEncoded(uint8_t e) const {
 const char* SoundPickerApplet::label(int i) const {
   if (_clock) return sound::clockToneName(i);
   uint8_t e = encodedForRow(i);
-  if (e == sound::NOTIFY_TONE_DEFAULT && _perChat) return "Default";
-  if (e == sound::NOTIFY_TONE_SILENT) return "Silent";
+  if (e == sound::NOTIFY_TONE_DEFAULT && _perChat) return "Standard";
+  if (e == sound::NOTIFY_TONE_SILENT) return "Lydløs";
   return notifyToneName((int)e - sound::NOTIFY_TONE_BASE);
 }
 

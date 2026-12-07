@@ -11,7 +11,7 @@
 
 namespace mishmesh {
 
-static const char* const kSendLabel[2] = { "Zero hop", "Flood routed" };
+static const char* const kSendLabel[2] = { "Nul hop", "Via flood" };
 
 const char* AdvertApplet::SendModel::label(int index) const {
   return (index >= 0 && index < 2) ? kSendLabel[index] : "";
@@ -48,9 +48,9 @@ void AdvertApplet::onStart(AppletContext& ctx) {
   _recent.bind(_svc, _app);
   advertSettings().begin(ctx);
   _tabs.clear();
-  _tabs.addTab("Advert", (uint16_t)Icon::Radio);
-  _tabs.addTab("Recent", (uint16_t)Icon::Search);
-  _tabs.addTab("Settings", (uint16_t)Icon::Settings);
+  _tabs.addTab("Annoncering", (uint16_t)Icon::Radio);
+  _tabs.addTab("Seneste", (uint16_t)Icon::Search);
+  _tabs.addTab("Indstillinger", (uint16_t)Icon::Settings);
   _list.setRowHeight(14);
   syncListToTab();
   _list.resetSelection();
@@ -59,7 +59,7 @@ void AdvertApplet::onStart(AppletContext& ctx) {
 void AdvertApplet::syncListToTab() {
   switch (_tabs.selected()) {
     case 0:  _list.setModel(&_send);     _list.setEmptyText(nullptr);            break;
-    case 1:  _list.setModel(&_recent);   _list.setEmptyText("No adverts yet");   break;
+    case 1:  _list.setModel(&_recent);   _list.setEmptyText("Ingen annoncer endnu");   break;
     default: break;   // Settings tab: rendered by advertSettings(), not _list
   }
 }
@@ -90,8 +90,8 @@ bool AdvertApplet::onInput(InputEvent ev) {
       bool flood = (_list.selected() == 1);
       bool ok = _app && _app->sendAdvert(flood);
       if (_host) {
-        _host->postToast(ok ? (flood ? "Flood advert sent" : "Zero-hop advert sent")
-                            : "Advert failed");
+        _host->postToast(ok ? (flood ? "Flood-annonce sendt" : "Nulhop-annonce sendt")
+                            : "Annoncering fejlede");
       }
       return true;
     }
@@ -115,6 +115,6 @@ bool AdvertApplet::onInput(InputEvent ev) {
 
 static AdvertApplet s_advert;
 MISHMESH_REGISTER_APPLET_ICON(&s_advert, ::mishmesh::Placement::AppMenu,
-                              "Advert", 3, (uint16_t)::mishmesh::Icon::Radio);
+                              "Annoncering", 3, (uint16_t)::mishmesh::Icon::Radio);
 
 }  // namespace mishmesh

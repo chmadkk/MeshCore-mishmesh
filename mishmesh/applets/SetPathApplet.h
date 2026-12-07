@@ -14,12 +14,12 @@ class Canvas;
 // the caller's submit (service call + toast), which returns true to pop this screen.
 class SetPathApplet : public Applet, public ListModel {
 public:
-  SetPathApplet() : Applet("Set path") {}
+  SetPathApplet() : Applet("Angiv rute") {}
   void configure(const char* title, char* pathBuf, uint16_t pathCap,
                  int* hashSize, int hsMin, int hsMax, StepperFormatFn hsLabel,
                  void (*pathFmt)(const char*, char*, uint16_t),
                  bool (*submit)(void*), void* ctx) {
-    _title = title ? title : "Set path";
+    _title = title ? title : "Angiv rute";
     _path = pathBuf; _pathCap = pathCap;
     _hash = hashSize; _hsMin = hsMin; _hsMax = hsMax; _hsLabel = hsLabel;
     _pathFmt = pathFmt; _submit = submit; _ctx = ctx;
@@ -40,7 +40,7 @@ public:
 private:
   AppServices* _app = nullptr;
   AppletHost*  _host = nullptr;
-  const char* _title = "Set path";
+  const char* _title = "Angiv rute";
   char*    _path = nullptr; uint16_t _pathCap = 0;
   int*     _hash = nullptr; int _hsMin = 1, _hsMax = 3;
   StepperFormatFn _hsLabel = nullptr;

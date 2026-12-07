@@ -10,12 +10,12 @@ bool toggleBle(AppServices* app, AppletHost* host) {
   if (!app) return false;
   bool now = !app->bleEnabled();
   app->setBleEnabled(now);
-  if (host) host->postToast(now ? "Bluetooth on" : "Bluetooth off");
+  if (host) host->postToast(now ? "Bluetooth til" : "Bluetooth fra");
   return now;
 }
 
 const char* volumeLevelName(uint8_t level) {
-  static const char* const NAMES[4] = { "Mute", "Low", "Mid", "High" };
+  static const char* const NAMES[4] = { "Lydløs", "Lav", "Middel", "Høj" };
   return NAMES[level & 3];
 }
 

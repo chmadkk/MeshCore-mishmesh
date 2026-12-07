@@ -14,7 +14,7 @@ namespace mishmesh {
 // message is copied in via raise() so the banner survives later store mutations.
 class NotificationApplet : public Applet {
 public:
-  NotificationApplet() : Applet("Notify") {}
+  NotificationApplet() : Applet("Giv besked") {}
 
   void raise(MessagesService* svc, const ConvoKey& key);
 

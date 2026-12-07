@@ -75,15 +75,15 @@ int NotificationApplet::onRender(Canvas& c) {
   int fb = card.fontHeight(fontBody());  if (fb <= 0) fb = 8;
   int hIcon = (uint16_t)(_isChannel ? Icon::Users : Icon::Message);
   card.drawGlyph(iconFont(), 3, 1 + (HDR - 1 - gh) / 2, (uint16_t)hIcon, DisplayDriver::DARK);
-  const char* hdr = (_isChannel && _name[0]) ? _name : "New message";
+  const char* hdr = (_isChannel && _name[0]) ? _name : "Ny besked";
   card.drawTextEllipsized(fontBody(), 18, 1 + (HDR - 1 - fb) / 2, W - 18 - 8, hdr, DisplayDriver::DARK);
   card.drawText(fontBody(), W - 4, 1 + (HDR - 1 - fb) / 2, ">", DisplayDriver::DARK, TextAlign::Right);
 
   int lh = card.lineHeight(fontBody());  if (lh <= 0) lh = 10;
 
   // Sender line: DM => contact; channel => the person who posted.
-  const char* who = _isChannel ? (_sender[0] ? _sender : "Someone")
-                               : (_name[0]   ? _name   : "Unknown");
+  const char* who = _isChannel ? (_sender[0] ? _sender : "Nogen")
+                               : (_name[0]   ? _name   : "Ukendt");
   int y = HDR + 2;
   card.drawTextEllipsized(fontBody(), 3, y, W - 6, who, DisplayDriver::LIGHT);
   y += lh;
@@ -114,7 +114,7 @@ int NotificationApplet::onRender(Canvas& c) {
     card.drawGlyph(iconFont(), 3, footY + (FOOT - gh) / 2, (uint16_t)Icon::Mail, DisplayDriver::LIGHT);
     card.drawText(footFont, 16, footY + (FOOT - cap) / 2, b, DisplayDriver::LIGHT);
   } else {
-    card.drawText(footFont, 3, footY + (FOOT - cap) / 2, "Back to dismiss", DisplayDriver::LIGHT);
+    card.drawText(footFont, 3, footY + (FOOT - cap) / 2, "Tilbage for at lukke", DisplayDriver::LIGHT);
   }
 
   card.drawRoundRect(0, 0, W, H, DisplayDriver::LIGHT);   // rounded outer frame on top

@@ -16,10 +16,10 @@ static void acksLabel(int v, char* out, uint16_t cap) {
 }
 
 const char* MessagesSettingsPanel::Model::label(int i) const {
-  static const char* LABELS[ROW_COUNT] = { "Auto retry DMs", "Auto reset DM paths",
-                                           "Direct msg acks", "Wake screen on message",
-                                           "Open at unread", "Repeat alert",
-                                           "Channel sound", "Direct sound", "Quick replies" };
+  static const char* LABELS[ROW_COUNT] = { "Gensend DM aut.", "Nulstil DM-ruter aut.",
+                                           "DM-kvitteringer", "Væk ved besked",
+                                           "Åbn ved ulæste", "Gentag alarm",
+                                           "Kanallyd", "DM-lyd", "Hurtigsvar" };
   return (i >= 0 && i < ROW_COUNT) ? LABELS[i] : "";
 }
 
@@ -105,7 +105,7 @@ bool MessagesSettingsPanel::onInput(InputEvent ev) {
       _editingAcks = true;
     } else if ((i == Model::ChannelSound || i == Model::DirectSound) && _host) {
       bool channel = i == Model::ChannelSound;
-      soundPickerApplet().setGlobal(channel, channel ? "Channel msgs" : "Direct msgs");
+      soundPickerApplet().setGlobal(channel, channel ? "Kanalbeskeder" : "Direkte beskeder");
       _host->push(&soundPickerApplet());
     } else if (i == Model::RepeatAlert && _host) {
       static SettingsDetailApplet detail;

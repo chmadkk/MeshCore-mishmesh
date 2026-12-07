@@ -11,7 +11,7 @@
 namespace mishmesh {
 
 KeypadApplet::KeypadApplet()
-    : Applet("Keypad"), _ctx(nullptr), _buf(_own), _src(nullptr), _cap(KP_MAX), _title("Text"),
+    : Applet("Tastatur"), _ctx(nullptr), _buf(_own), _src(nullptr), _cap(KP_MAX), _title("Tekst"),
       _len(0), _cursor(0), _mode(Mode::Lower), _symPage(false),
       _pending(false), _pendingPos(0), _tapGroupCell(-1), _tapIndex(0),
       _lastTapMs(0), _tapStampPending(false), _now(0), _confirming(false),
@@ -551,7 +551,7 @@ bool KeypadApplet::onInput(InputEvent ev) {
     case InputEvent::Back:                  // Back = exit, like every other screen;
     case InputEvent::BackLong:              // backspace lives on the DEL cell now
       commitPending();
-      if (isDirty()) { _confirm.configure("Discard changes?"); _confirming = true; return true; }
+      if (isDirty()) { _confirm.configure("Kassér ændringer?"); _confirming = true; return true; }
       return false;                         // unchanged -> host pops (exit)
     default:
       return false;
@@ -567,7 +567,7 @@ void KeypadApplet::confirmAndExit() {
   const char* result = _src ? _src : _buf;
   if (_onConfirm) _onConfirm(_onConfirmCtx, result);
   if (_ctx && _ctx->host) {
-    if (!_onConfirm) _ctx->host->postToast(_len ? "Saved" : "(empty)");
+    if (!_onConfirm) _ctx->host->postToast(_len ? "Gemt" : "(tom)");
     _ctx->host->pop();
   }
 }
@@ -576,7 +576,7 @@ void KeypadApplet::onStop() {
   _buf = _own;
   _src = nullptr;
   _cap = KP_MAX;
-  _title = "Text";
+  _title = "Tekst";
   _onConfirm = nullptr;
   _onConfirmCtx = nullptr;
   _confirming = false;

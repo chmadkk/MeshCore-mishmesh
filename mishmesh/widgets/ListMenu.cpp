@@ -40,7 +40,7 @@ static int emptyBlockHeight(const Canvas& c, const char* msg) {
 int ListMenu::contentHeight(const Canvas& c) const {
   int n = _model ? _model->count() : 0;
   // Zero rows would size a modal to nothing: no message, but input still held.
-  if (n == 0) return _headerH + emptyBlockHeight(c, _emptyText ? _emptyText : "Empty") + 4;
+  if (n == 0) return _headerH + emptyBlockHeight(c, _emptyText ? _emptyText : "Tom") + 4;
   return _headerH + (_rowH + rowHeightBonus(c)) * n;
 }
 
@@ -140,7 +140,7 @@ void ListMenu::draw(Canvas& c, int x, int y, int w, int h) {
   if (n == 0) {   // empty state: header (if any) + a centered message, no selection bar
     _animating = false;
     if (_header && _headerH > 0) _header->draw(view, 0, 0, w, _headerH);
-    const char* msg = _emptyText ? _emptyText : "Empty";
+    const char* msg = _emptyText ? _emptyText : "Tom";
     // The message may carry '\n' to force multiple lines (the bitmap font has no
     // newline glyph, so a single-line draw would show a tofu block and clip). Draw
     // each line centered and stack them, centering the whole block vertically.

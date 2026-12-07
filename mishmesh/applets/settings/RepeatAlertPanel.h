@@ -13,7 +13,7 @@ namespace mishmesh {
 // integer. Shared singleton (see repeatAlertSettings()).
 class RepeatAlertPanel : public SettingsPanel {
 public:
-  const char* title() const override { return "Repeat alert"; }
+  const char* title() const override { return "Gentag alarm"; }
   void begin(AppletContext& ctx) override;
   int  renderBody(Canvas& c, int x, int y, int w, int h) override;
   bool onInput(InputEvent ev) override;
